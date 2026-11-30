@@ -7,24 +7,31 @@ export default function SpeakerCard({ speaker, delay = 0 }) {
 
   return (
     <>
-      <Reveal delay={delay}>
+      <Reveal delay={delay} className="h-full">
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="group w-full flex items-center gap-4 sm:gap-5 py-4 text-left hover:bg-white/5 transition-colors duration-200 cursor-pointer rounded-lg px-2 -mx-2"
+          aria-label={`View profile: ${speaker.name}`}
+          className="group h-full w-full flex flex-col text-left cursor-pointer rounded-xl"
         >
-          <img
-            src={speaker.photo}
-            alt={`Portrait of ${speaker.name}`}
-            loading="lazy"
-            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 shrink-0"
-          />
-          <div className="flex-1 min-w-0">
-            <h3 className="heading-md text-white truncate">{speaker.name}</h3>
-            <p className="text-white/70 text-xs font-semibold uppercase tracking-wide mt-0.5 truncate">
-              {speaker.bio}
-            </p>
-            <p className="text-white/60 text-sm mt-1 italic truncate">"{speaker.talkTitle}"</p>
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-tedx-charcoal">
+            {speaker.photo ? (
+              <img
+                src={speaker.photo}
+                alt={`Portrait of ${speaker.name}`}
+                loading="lazy"
+                className="h-full w-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+              />
+            ) : null}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden="true" />
+            <span className="absolute bottom-0 left-0 h-1 w-0 bg-tedx-red group-hover:w-full transition-all duration-500" aria-hidden="true" />
+          </div>
+          <div className="pt-4">
+            <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug group-hover:text-tedx-red transition-colors">
+              {speaker.name}
+            </h3>
+            <p className="text-white/50 text-[11px] font-bold uppercase tracking-[0.12em] mt-1">{speaker.bio}</p>
+            <p className="text-white/70 text-sm mt-2.5 leading-snug line-clamp-2">{speaker.talkTitle || "Talk to be announced"}</p>
           </div>
         </button>
       </Reveal>
