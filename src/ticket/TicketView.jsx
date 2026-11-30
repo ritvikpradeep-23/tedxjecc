@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Logo from "../components/Logo";
 
 // Perforation row with semi-circle "die-cut" notches bitten out of the
 // card's left/right edges — two solid circles matching the page background,
@@ -19,13 +20,11 @@ function TicketStub({ ticket }) {
   return (
     <div className="w-full max-w-sm mx-auto">
       <div className="text-center mb-6">
-        <span className="font-display text-2xl font-bold text-white">
-          TED<span className="text-tedx-red">x</span>JEC
-        </span>
+        <Logo className="text-2xl" />
         <p className="text-white/60 text-sm mt-1">{event.themeName}</p>
       </div>
 
-      <div className="relative overflow-visible rounded-2xl bg-tedx-charcoal border-2 border-tedx-red shadow-[0_0_50px_rgba(230,43,30,0.15)]">
+      <div className="relative overflow-visible rounded-2xl bg-tedx-charcoal border-2 border-tedx-red shadow-2xl shadow-black/60">
         <div className="p-6">
           <span className="text-tedx-red text-[11px] font-bold uppercase tracking-widest">Admit One</span>
           <h1 className="font-display text-2xl font-bold text-white mt-1">{ticket.buyerName}</h1>
@@ -69,9 +68,7 @@ function TicketStub({ ticket }) {
 function StatusMessage({ title, body }) {
   return (
     <div className="w-full max-w-sm mx-auto text-center">
-      <span className="font-display text-2xl font-bold text-white">
-        TED<span className="text-tedx-red">x</span>JEC
-      </span>
+      <Logo className="text-2xl" />
       <div className="mt-8 rounded-2xl bg-tedx-charcoal border border-white/10 p-8">
         <h1 className="text-white text-lg font-bold">{title}</h1>
         <p className="text-white/60 text-sm mt-2">{body}</p>

@@ -98,7 +98,7 @@ function Dashboard({ onSessionExpired }) {
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-white text-xl font-bold">TEDx JEC Check-In Dashboard</h1>
+            <h1 className="font-brand text-white text-xl font-bold">TEDx JEC Check-In Dashboard</h1>
             <p className="text-white/50 text-sm mt-1">Updates automatically as people are scanned in.</p>
           </div>
           <div className="text-right">

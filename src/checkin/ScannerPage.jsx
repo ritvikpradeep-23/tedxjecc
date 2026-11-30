@@ -114,7 +114,7 @@ function Scanner() {
   return (
     <div className="fixed inset-0 bg-black flex flex-col items-center justify-center">
       <div className="w-full max-w-md px-4 py-6 text-center">
-        <h1 className="text-white text-lg font-bold mb-1">TEDx JEC Ticket Scanner</h1>
+        <h1 className="font-brand text-white text-lg font-bold mb-1">TEDx JEC Ticket Scanner</h1>
         <p className="text-white/50 text-xs mb-4">Point the camera at a ticket's QR code</p>
       </div>
 

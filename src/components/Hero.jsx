@@ -1,79 +1,66 @@
 import { eventInfo, eventTheme } from "../data/siteData";
 import Button from "./Button";
 import Reveal from "./Reveal";
+import Logo from "./Logo";
 import { ExpandingCirclesPattern } from "./BackgroundPatterns";
+
+const details = [
+  { label: "Date", value: eventInfo.date },
+  { label: "Time", value: eventInfo.time },
+  { label: "Venue", value: eventInfo.venue },
+];
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-tedx-black px-6"
+      className="relative min-h-screen flex items-center overflow-hidden bg-tedx-black px-6 sm:px-8"
     >
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 25%, rgba(230,43,30,0.24), transparent 70%), radial-gradient(ellipse 40% 40% at 80% 85%, rgba(255,255,255,0.06), transparent 70%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-      <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.035]" />
-      <ExpandingCirclesPattern className="text-tedx-red/[0.09]" />
+      {/* Theme motif sits off to the right so the logo itself stays on plain black, per TEDx logo rules. */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[60%] lg:translate-x-[18%]" aria-hidden="true">
+        <ExpandingCirclesPattern className="text-white/[0.06] lg:text-white/[0.09]" />
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-tedx-red shadow-[0_0_40px_12px_rgba(235,0,40,0.35)] hidden lg:block" />
+      </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto pt-28 pb-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto pt-32 pb-24">
         <Reveal>
-          <p className="text-xs sm:text-sm tracking-[0.4em] text-white/50 uppercase mb-6">
-            x = independently organized TED event
+          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-white/50 uppercase">
+            <span className="text-tedx-red">x</span> = independently organized TED event
           </p>
         </Reveal>
 
         <Reveal delay={100}>
-          <h1 className="heading-hero">
-            <span className="text-white">TED</span>
-            <span className="text-tedx-red">x</span>
-            <br />
-            <span className="text-white">JEC</span>
+          <h1 className="mt-8 heading-hero">
+            <Logo stacked />
           </h1>
         </Reveal>
 
         <Reveal delay={220}>
-          <div className="mt-10 flex flex-col items-center gap-2 relative">
-            <div className="absolute -inset-x-10 -inset-y-4 bg-tedx-red/10 blur-2xl rounded-full -z-10" />
-            <span className="caption-label">Theme</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-              {eventTheme.name}
-            </h2>
-            <p className="text-white/65 text-sm sm:text-base max-w-md mt-1">{eventTheme.oneLiner}</p>
+          <div className="mt-12 max-w-xl">
+            <span className="caption-label">2026 Theme</span>
+            <h2 className="heading-lg text-white mt-4 sm:text-4xl">{eventTheme.name}</h2>
+            <p className="text-white/60 text-base sm:text-lg mt-3 leading-relaxed">{eventTheme.oneLiner}</p>
           </div>
         </Reveal>
 
-        <Reveal delay={320}>
-          <p className="mt-10 text-lg sm:text-xl text-white/80 font-medium max-w-xl">
-            {eventInfo.tagline}
-          </p>
+        <Reveal delay={340}>
+          <dl className="mt-12 grid grid-cols-1 sm:grid-cols-3 max-w-3xl border-y border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {details.map((item) => (
+              <div key={item.label} className="py-4 sm:py-5 sm:px-6 first:sm:pl-0">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">{item.label}</dt>
+                <dd className="mt-1.5 text-white font-semibold text-sm sm:text-base">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
-        <Reveal delay={400}>
-          <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 text-white/60 text-sm sm:text-base">
-            <span>{eventInfo.date}</span>
-            <span className="hidden sm:inline text-tedx-red">•</span>
-            <span>{eventInfo.time}</span>
-            <span className="hidden sm:inline text-tedx-red">•</span>
-            <span>{eventInfo.venue}</span>
-          </div>
-        </Reveal>
-
-        <Reveal delay={480}>
-          <div className="mt-12 flex flex-col sm:flex-row items-center gap-4">
+        <Reveal delay={440}>
+          <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <Button as="a" href="#tickets" variant="primary">
               Get Tickets
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </Button>
             <Button as="a" href="#speakers" variant="secondary">
               Meet the Speakers
@@ -82,11 +69,14 @@ export default function Hero() {
         </Reveal>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white/40">
-          <path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
+      <a
+        href="#theme"
+        aria-label="Scroll to the theme section"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-white/40 hover:text-white transition-colors"
+      >
+        <span className="text-[10px] font-bold uppercase tracking-[0.3em]">Scroll</span>
+        <span className="block w-px h-10 bg-gradient-to-b from-white/40 to-transparent" />
+      </a>
     </section>
   );
 }

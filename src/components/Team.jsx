@@ -27,11 +27,11 @@ function Name({ name, className = "" }) {
 // Leadership: one row of seats, each with its own role label.
 function LeadershipCard() {
   return (
-    <Reveal className="rounded-2xl border border-tedx-red/30 bg-tedx-red/[0.04] p-6">
+    <Reveal className="rounded-xl border border-white/10 border-t-2 border-t-tedx-red bg-tedx-charcoal p-6 sm:p-8">
       <p className="text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em] mb-5">Leadership</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {leadership.members.map((person, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-xl bg-black/30 border border-white/10 p-3">
+          <div key={i} className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
             <Avatar photo={person.photo} name={person.name} />
             <div className="min-w-0">
               <Name name={person.name} className="block text-sm truncate" />
@@ -48,11 +48,11 @@ function LeadershipCard() {
 // connector line beneath.
 function TeamTree({ team }) {
   return (
-    <Reveal className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 flex flex-col">
-      <h4 className="font-display font-bold text-white text-lg">{team.name}</h4>
-      <div className="h-px w-10 bg-tedx-red mt-2 mb-5" />
+    <Reveal className="rounded-xl border border-white/10 bg-tedx-charcoal p-6 sm:p-8 flex flex-col">
+      <h4 className="heading-md text-white">{team.name}</h4>
+      <div className="h-0.5 w-8 bg-tedx-red mt-3 mb-5" />
 
-      <div className="flex items-center gap-3 rounded-xl bg-tedx-red/5 border border-tedx-red/30 p-3">
+      <div className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
         <Avatar photo={team.head.photo} name={team.head.name} />
         <div className="min-w-0">
           <Name name={team.head.name} className="block text-sm truncate" />

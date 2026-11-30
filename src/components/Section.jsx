@@ -11,8 +11,10 @@ const tones = {
 
 export default function Section({ id, tone = "black", container = "normal", className = "", children }) {
   return (
-    <section id={id} className={`relative py-20 sm:py-28 px-6 overflow-hidden ${tones[tone]} ${className}`}>
-      <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.035]" />
+    <section
+      id={id}
+      className={`relative scroll-mt-16 py-20 sm:py-28 lg:py-32 px-6 sm:px-8 overflow-hidden border-t border-white/[0.06] ${tones[tone]} ${className}`}
+    >
       <div className={`relative z-10 ${containers[container]} mx-auto`}>{children}</div>
     </section>
   );

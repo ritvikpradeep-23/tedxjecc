@@ -20,39 +20,67 @@ const FEATURES = ticketTiers.reduce((list, tier) => {
 
 function CheckIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-tedx-red" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-tedx-red shrink-0" aria-hidden="true">
       <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function ComparisonTable() {
+// One card per tier. Lists the full FEATURES union so the two cards line up
+// row-for-row and double as a side-by-side comparison.
+function TierCard({ tier, active, onSelect }) {
   return (
-    <div className="grid grid-cols-[1fr_auto_auto] gap-x-4 sm:gap-x-8 mb-10">
-      <div />
-      {ticketTiers.map((tier) => (
-        <div key={tier.id} className="text-center min-w-[76px]">
-          <p className="font-display font-bold text-white text-sm sm:text-base">{tier.name}</p>
-          <p className="text-tedx-red font-black text-lg sm:text-2xl mt-0.5">{tier.price}</p>
-        </div>
-      ))}
-      {FEATURES.map((feature) => (
-        <FeatureRow key={feature} feature={feature} />
-      ))}
-    </div>
-  );
-}
+    <div
+      className={`relative flex flex-col rounded-xl border p-6 sm:p-8 transition-colors duration-300 ${
+        active
+          ? "border-tedx-red bg-tedx-black"
+          : tier.recommended
+            ? "border-white/25 bg-tedx-black"
+            : "border-white/10 bg-tedx-black/60"
+      }`}
+    >
+      {tier.recommended && (
+        <span className="absolute -top-3 left-6 rounded bg-tedx-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white">
+          Most popular
+        </span>
+      )}
 
-function FeatureRow({ feature }) {
-  return (
-    <>
-      <p className="text-white/70 text-sm py-3 border-t border-white/10">{feature}</p>
-      {ticketTiers.map((tier) => (
-        <div key={tier.id} className="flex justify-center items-center py-3 border-t border-white/10">
-          {tier.perks.includes(feature) ? <CheckIcon /> : <span className="text-white/25">—</span>}
-        </div>
-      ))}
-    </>
+      <h3 className="heading-md text-white">{tier.name}</h3>
+      <p className="mt-4 flex items-baseline gap-2">
+        <span className="text-white text-5xl font-extrabold tracking-[-0.03em]">{tier.price}</span>
+        <span className="text-white/45 text-sm font-medium">/ person</span>
+      </p>
+
+      <ul className="mt-6 flex-1 border-t border-white/10">
+        {FEATURES.map((feature) => {
+          const included = tier.perks.includes(feature);
+          return (
+            <li
+              key={feature}
+              className={`flex items-center gap-3 py-3 border-b border-white/[0.06] text-sm ${
+                included ? "text-white/80" : "text-white/30 line-through"
+              }`}
+            >
+              {included ? <CheckIcon /> : <span className="w-4 text-center shrink-0" aria-hidden="true">—</span>}
+              <span>
+                {feature}
+                {!included && <span className="sr-only"> (not included)</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <Button
+        type="button"
+        variant={tier.recommended ? "primary" : "secondary"}
+        onClick={onSelect}
+        aria-pressed={active}
+        className="mt-8 w-full"
+      >
+        Register — {tier.name}
+      </Button>
+    </div>
   );
 }
 
@@ -247,37 +275,51 @@ export default function Tickets() {
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
 
   return (
-    <Section id="tickets" tone="charcoal" container="narrow">
-      <SectionHeading
-        eyebrow="Get In"
-        title="Tickets"
-        subtitle="Simple pricing. One unforgettable day of ideas."
-      />
-
-      <ComparisonTable />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
-        {ticketTiers.map((tier) => (
-          <Button
-            key={tier.id}
-            type="button"
-            variant={tier.recommended ? "primary" : "secondary"}
-            onClick={() => setActiveTierId(tier.id)}
-          >
-            Register — {tier.name}
-          </Button>
-        ))}
+    <Section id="tickets" tone="charcoal" container="wide">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 sm:mb-16">
+        <SectionHeading
+          eyebrow="Get In"
+          title="Tickets"
+          subtitle="Simple pricing. One unforgettable day of ideas."
+          className=""
+        />
+        <Reveal className="shrink-0">
+          <p className="inline-flex items-center gap-2 text-white/70 text-sm font-semibold">
+            <span className="relative flex w-2 h-2" aria-hidden="true">
+              <span className="absolute inset-0 rounded-full bg-tedx-red animate-ping opacity-75" />
+              <span className="relative w-2 h-2 rounded-full bg-tedx-red" />
+            </span>
+            Only 100–120 seats available
+          </p>
+        </Reveal>
       </div>
 
+      <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {ticketTiers.map((tier) => (
+          <TierCard
+            key={tier.id}
+            tier={tier}
+            active={tier.id === activeTierId}
+            onSelect={() => setActiveTierId(tier.id)}
+          />
+        ))}
+      </Reveal>
+
       {activeTier && (
-        <Reveal className="mt-10 max-w-md mx-auto">
-          <TicketFlow key={activeTier.id} tier={activeTier} onCancel={() => setActiveTierId(null)} />
+        <Reveal className="mt-10">
+          <div className="rounded-xl border border-white/10 bg-tedx-black p-6 sm:p-8">
+            <div className="mb-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">Registering</span>
+              <p className="text-white font-bold text-lg mt-1">
+                {activeTier.name} <span className="text-white/40 font-medium">· {activeTier.price}</span>
+              </p>
+            </div>
+            <div className="max-w-md">
+              <TicketFlow key={activeTier.id} tier={activeTier} onCancel={() => setActiveTierId(null)} />
+            </div>
+          </div>
         </Reveal>
       )}
-
-      <Reveal className="text-center mt-10">
-        <p className="text-white/55 text-sm">Only 100–120 seats available</p>
-      </Reveal>
     </Section>
   );
 }

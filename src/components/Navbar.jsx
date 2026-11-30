@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { navLinks } from "../data/siteData";
 import Button from "./Button";
+import Logo from "./Logo";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,23 +43,24 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-tedx-black/95 backdrop-blur-md shadow-lg shadow-black/40" : "bg-transparent"
+      className={`fixed top-0 inset-x-0 z-50 px-6 sm:px-8 transition-all duration-300 ${
+        scrolled || menuOpen ? "bg-tedx-black/90 backdrop-blur-md border-b border-white/10" : "bg-transparent border-b border-transparent"
       }`}
     >
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 sm:px-8 py-4">
-        <a href="#hero" className="font-display text-2xl font-bold tracking-tight text-white">
-          TED<span className="text-tedx-red">x</span>
-          <span className="text-white">JEC</span>
+      <nav className="max-w-7xl mx-auto flex items-center justify-between h-16">
+        <a href="#hero" aria-label="TEDxJEC Cheruthuruthy — back to top" className="text-lg sm:text-xl">
+          <Logo />
         </a>
 
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  activeHref === link.href ? "text-tedx-red" : "text-white/80 hover:text-tedx-red"
+                className={`relative text-sm font-semibold transition-colors duration-200 after:absolute after:left-0 after:-bottom-1.5 after:h-0.5 after:bg-tedx-red after:transition-all after:duration-300 ${
+                  activeHref === link.href
+                    ? "text-white after:w-full"
+                    : "text-white/65 hover:text-white after:w-0 hover:after:w-full"
                 }`}
               >
                 {link.label}
@@ -68,7 +70,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <Button as="a" href="#tickets" variant="primary" className="!px-6 !py-2.5 text-xs">
+          <Button as="a" href="#tickets" variant="primary" className="!px-5 !py-2.5">
             Get Tickets
           </Button>
         </div>
@@ -87,27 +89,27 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden bg-tedx-black/98 backdrop-blur-md border-t border-white/10 px-6 py-6 flex flex-col gap-1">
+        <div className="md:hidden max-w-7xl mx-auto pb-6 pt-2 flex flex-col">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className={`text-base font-medium py-2.5 transition-colors ${
-                activeHref === link.href ? "text-tedx-red" : "text-white/85 hover:text-tedx-red"
+              className={`text-2xl font-bold tracking-tight py-3 border-b border-white/10 transition-colors ${
+                activeHref === link.href ? "text-tedx-red" : "text-white hover:text-tedx-red"
               }`}
             >
               {link.label}
             </a>
           ))}
-          <Button as="a" href="#tickets" variant="primary" onClick={closeMenu} className="w-fit mt-3">
+          <Button as="a" href="#tickets" variant="primary" onClick={closeMenu} className="w-full mt-6">
             Get Tickets
           </Button>
         </div>
       )}
 
       <div
-        className="h-0.5 bg-tedx-red transition-[width] duration-150 ease-out"
+        className="absolute left-0 bottom-0 h-0.5 bg-tedx-red transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
         aria-hidden="true"
       />

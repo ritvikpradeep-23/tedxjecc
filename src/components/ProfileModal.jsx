@@ -60,7 +60,7 @@ export default function ProfileModal({ isOpen, data, onClose }) {
         aria-hidden="true"
       />
 
-      <div className="relative w-full sm:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-tedx-charcoal border border-white/10 shadow-[0_0_60px_rgba(230,43,30,0.18)] animate-[modal-in_0.3s_cubic-bezier(0.16,1,0.3,1)]">
+      <div className="relative w-full sm:max-w-lg max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-tedx-charcoal border border-white/10 border-t-4 border-t-tedx-red shadow-2xl shadow-black/60 animate-[modal-in_0.3s_cubic-bezier(0.16,1,0.3,1)]">
         <button
           type="button"
           onClick={onClose}
@@ -77,7 +77,7 @@ export default function ProfileModal({ isOpen, data, onClose }) {
             <img
               src={data.photo}
               alt={`Portrait of ${data.name}`}
-              className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-tedx-red/70"
+              className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover ring-2 ring-white/15 ring-offset-4 ring-offset-tedx-charcoal"
             />
           )}
           <h3 className="heading-lg text-white mt-5">{data.name}</h3>
