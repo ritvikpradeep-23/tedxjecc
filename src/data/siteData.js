@@ -75,7 +75,7 @@ const anonContact = { linkedin: "", whatsapp: "", email: "" };
 const rawFeaturedSpeakers = [
   {
     name: "Lenaa",
-    photo: "",
+    photo: "/speakers/lenaa.jpg",
     bio: "Film",
     talkTitle: "",
     talkDescription: "",
@@ -83,7 +83,7 @@ const rawFeaturedSpeakers = [
   },
   {
     name: "Sini Raj",
-    photo: "",
+    photo: "/speakers/sini-raj.jpg",
     bio: "AI",
     talkTitle: "",
     talkDescription: "",
@@ -91,7 +91,7 @@ const rawFeaturedSpeakers = [
   },
   {
     name: "Nikhil Isaac",
-    photo: "",
+    photo: "/speakers/nikhil-isaac.jpg",
     bio: "Finance",
     talkTitle: "",
     talkDescription: "",
@@ -107,7 +107,7 @@ const rawFeaturedSpeakers = [
   },
   {
     name: "Vysakh",
-    photo: "",
+    photo: "/speakers/vysakh.jpg",
     bio: "Sports",
     talkTitle: "",
     talkDescription: "",
@@ -118,7 +118,7 @@ const rawFeaturedSpeakers = [
 const rawOpenCallSpeakers = [
   {
     name: "Akash Akhilesh",
-    photo: "",
+    photo: "/speakers/akash-akhilesh.jpg",
     bio: "Entrepreneur",
     talkTitle: "",
     talkDescription: "",
@@ -134,7 +134,7 @@ const rawOpenCallSpeakers = [
   },
   {
     name: "Edwin Sajeev",
-    photo: "",
+    photo: "/speakers/edwin-sajeev.jpg",
     bio: "Fitness",
     talkTitle: "",
     talkDescription: "",
@@ -142,7 +142,7 @@ const rawOpenCallSpeakers = [
   },
   {
     name: "Shabin Samsudheen",
-    photo: "",
+    photo: "/speakers/shabin-samsudheen.jpg",
     bio: "Travel",
     talkTitle: "",
     talkDescription: "",
@@ -150,7 +150,7 @@ const rawOpenCallSpeakers = [
   },
   {
     name: "Preethi S",
-    photo: "",
+    photo: "/speakers/preethi-s.jpg",
     bio: "Animal Shelter Founder",
     talkTitle: "",
     talkDescription: "",
