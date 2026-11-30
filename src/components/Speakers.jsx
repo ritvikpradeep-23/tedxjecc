@@ -4,38 +4,39 @@ import SectionHeading from "./SectionHeading";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
+function SpeakerGroup({ title, count, accent, speakers }) {
+  return (
+    <div>
+      <Reveal className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-4 mb-8">
+        <h3 className="heading-md text-white flex items-center gap-3">
+          <span className={`block w-2 h-2 rounded-full ${accent ? "bg-tedx-red" : "bg-white/50"}`} aria-hidden="true" />
+          {title}
+        </h3>
+        <span className="text-white/40 text-xs font-bold uppercase tracking-[0.2em]">{count} speakers</span>
+      </Reveal>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-10 sm:gap-x-6">
+        {speakers.map((speaker, i) => (
+          <SpeakerCard key={speaker.name} speaker={speaker} delay={i * 60} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Speakers() {
   return (
     <Section id="speakers" tone="black" container="wide">
       <SectionHeading
+        eyebrow="The Lineup"
         title="Speakers"
         subtitle="Ten voices, one stage — invited experts and campus talent, side by side."
       />
 
-      <Reveal className="text-center italic text-white/45 text-sm sm:text-base max-w-xl mx-auto -mt-8 mb-14">
-        Sample lineup shown for illustration — confirmed speakers announced closer to the event.
-      </Reveal>
 
-      <Reveal className="flex items-center gap-4 mb-6">
-        <span className="text-tedx-red font-display font-bold text-lg">Featured Speakers</span>
-        <div className="h-px flex-1 bg-gradient-to-r from-tedx-red/60 to-transparent" />
-      </Reveal>
-
-      <div className="divide-y divide-white/10 max-w-3xl mx-auto mb-16">
-        {featuredSpeakers.map((speaker, i) => (
-          <SpeakerCard key={speaker.name} speaker={speaker} delay={i * 60} />
-        ))}
-      </div>
-
-      <Reveal className="flex items-center gap-4 mb-6">
-        <span className="text-white font-display font-bold text-lg">Open Call Speakers</span>
-        <div className="h-px flex-1 bg-gradient-to-r from-white/40 to-transparent" />
-      </Reveal>
-
-      <div className="divide-y divide-white/10 max-w-3xl mx-auto">
-        {openCallSpeakers.map((speaker, i) => (
-          <SpeakerCard key={speaker.name} speaker={speaker} delay={i * 60} />
-        ))}
+      <div className="flex flex-col gap-20 pt-6">
+        <SpeakerGroup title="Featured Speakers" count={featuredSpeakers.length} accent speakers={featuredSpeakers} />
+        <SpeakerGroup title="Open Call Speakers" count={openCallSpeakers.length} speakers={openCallSpeakers} />
       </div>
     </Section>
   );
