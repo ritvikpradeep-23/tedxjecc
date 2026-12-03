@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
             <a href="#hero" aria-label="TEDxJEC Cheruthuruthy — back to top" className="text-2xl sm:text-3xl">
-              <Logo stacked />
+              <Logo />
             </a>
             <p className="text-white/50 text-sm mt-5 max-w-xs leading-relaxed">{eventInfo.tagline}.</p>
           </div>

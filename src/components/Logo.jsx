@@ -1,16 +1,16 @@
 // TEDxJEC Cheruthuruthy lockup, matching the official logo: a heavy red
 // "TEDx" with a small raised "x", and the location in a light white weight.
-// `stacked` puts the location on its own line below the TEDx mark.
+// Always rendered on one line.
 
-export default function Logo({ stacked = false, light = false, className = "" }) {
+export default function Logo({ light = false, className = "" }) {
   const locationColor = light ? "text-black" : "text-white";
 
   return (
-    <span className={`inline-flex font-brand tracking-normal leading-none ${stacked ? "flex-col" : "items-baseline"} ${className}`}>
+    <span className={`inline-flex whitespace-nowrap font-brand tracking-normal leading-none items-baseline ${className}`}>
       <span className="text-tedx-red font-black">
         TED<span className="inline-block align-super text-[0.6em] leading-none ml-[0.02em]">x</span>
       </span>
-      <span className={`${locationColor} font-light ${stacked ? "mt-[0.12em]" : ""}`}>JEC Cheruthuruthy</span>
+      <span className={`${locationColor} font-light ml-[0.25em]`}>JEC Cheruthuruthy</span>
     </span>
   );
 }

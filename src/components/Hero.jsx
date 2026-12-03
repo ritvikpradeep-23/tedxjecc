@@ -31,7 +31,7 @@ export default function Hero() {
 
         <Reveal delay={100}>
           <h1 className="mt-8 heading-hero">
-            <Logo stacked />
+            <Logo />
           </h1>
         </Reveal>
 
