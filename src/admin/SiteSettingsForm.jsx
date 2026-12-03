@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ThemeEditor, SocialEditor, LeadershipEditor, TeamsEditor } from "./ContentEditors.jsx";
 
 const FIELDS = [
   { key: "date", label: "Event date", group: "eventInfo" },
@@ -104,6 +105,11 @@ export default function SiteSettingsForm() {
   const [deadline, setDeadline] = useState("");
   const [prices, setPrices] = useState({ "early-bird": "", normal: "" });
   const [speakers, setSpeakers] = useState([]);
+  const [theme, setTheme] = useState({ name: "", oneLiner: "", description: "", disciplines: [] });
+  const [tagline, setTagline] = useState("");
+  const [socialLinks, setSocialLinks] = useState([]);
+  const [leadership, setLeadership] = useState({ description: "", members: [] });
+  const [teams, setTeams] = useState([]);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null); // { type: 'error'|'success', text }
 
@@ -116,6 +122,11 @@ export default function SiteSettingsForm() {
         setDeadline(toLocalInput(settings.earlyBirdEndsAt));
         setPrices(settings.tierPrices);
         setSpeakers(settings.speakers || []);
+        setTheme(settings.theme);
+        setTagline(settings.eventInfo.tagline || "");
+        setSocialLinks(settings.socialLinks || []);
+        setLeadership(settings.leadership);
+        setTeams(settings.teams || []);
       })
       .catch(() => setNotice({ type: "error", text: "Could not load settings." }));
   }, []);
@@ -133,10 +144,14 @@ export default function SiteSettingsForm() {
         credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          eventInfo: form,
+          eventInfo: { ...form, tagline },
           earlyBirdEndsAt: fromLocalInput(deadline),
           tierPrices: prices,
           speakers,
+          theme,
+          socialLinks,
+          leadership,
+          teams,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -202,6 +217,11 @@ export default function SiteSettingsForm() {
           />
         </label>
       </div>
+
+      <ThemeEditor theme={theme} tagline={tagline} onThemeChange={setTheme} onTaglineChange={setTagline} />
+      <SocialEditor links={socialLinks} onChange={setSocialLinks} />
+      <LeadershipEditor leadership={leadership} onChange={setLeadership} />
+      <TeamsEditor teams={teams} onChange={setTeams} />
 
       <SpeakerEditor speakers={speakers} onChange={setSpeakers} />
 
