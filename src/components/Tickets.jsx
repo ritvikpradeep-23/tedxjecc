@@ -29,7 +29,7 @@ function CheckIcon() {
 
 // One card per tier. Lists the full FEATURES union so the two cards line up
 // row-for-row and double as a side-by-side comparison.
-function TierCard({ tier, active, onSelect, soldOut = false }) {
+function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sold out" }) {
   return (
     <div
       className={`card-glass relative flex flex-col p-6 sm:p-8 transition-colors duration-300 ${
@@ -76,7 +76,7 @@ function TierCard({ tier, active, onSelect, soldOut = false }) {
         aria-pressed={active}
         className="mt-8 w-full"
       >
-        {soldOut ? `${tier.name} sold out` : `Register — ${tier.name}`}
+        {soldOut ? `${tier.name} ${soldOutLabel}` : `Register — ${tier.name}`}
       </Button>
     </div>
   );
@@ -282,7 +282,7 @@ function formatDeadline(iso) {
   });
 }
 
-function EarlyBirdTimer({ soldOut = false }) {
+function EarlyBirdTimer({ soldOut = false, seatsLeft = null }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -330,6 +330,11 @@ function EarlyBirdTimer({ soldOut = false }) {
               {saving > 0 && (
                 <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tedx-red/15 border border-tedx-red/35 text-red-100">
                   Save ₹{saving}
+                </span>
+              )}
+              {seatsLeft !== null && (
+                <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white">
+                  Only {seatsLeft} {seatsLeft === 1 ? "seat" : "seats"} left
                 </span>
               )}
               <a
@@ -392,7 +397,11 @@ export default function Tickets() {
   }, []);
 
   // Shown as sold out only once the Early Bird seats are approved.
+  // Sold out once the Early Bird seats are approved; closed once the deadline passes.
   const earlySoldOut = Boolean(earlyStatus && earlyStatus.earlyBirdApproved >= earlyStatus.earlyBirdCap);
+  const earlyDeadlinePassed = Boolean(earlyBirdEndsAt) && Date.parse(earlyBirdEndsAt) <= Date.now();
+  const earlyClosed = earlySoldOut || earlyDeadlinePassed;
+  const earlySeatsLeft = earlyStatus ? Math.max(0, earlyStatus.earlyBirdCap - earlyStatus.earlyBirdApproved) : null;
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
   const registerRef = useRef(null);
 
@@ -431,7 +440,7 @@ export default function Tickets() {
         </p>
       )}
 
-      <EarlyBirdTimer soldOut={earlySoldOut} />
+      <EarlyBirdTimer soldOut={earlySoldOut} seatsLeft={earlySeatsLeft} />
 
       <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {ticketTiers.map((tier) => (
@@ -439,7 +448,8 @@ export default function Tickets() {
             key={tier.id}
             tier={tier}
             active={tier.id === activeTierId}
-            soldOut={tier.id === "early-bird" && earlySoldOut}
+            soldOut={tier.id === "early-bird" && earlyClosed}
+            soldOutLabel={earlySoldOut ? "sold out" : "closed"}
             onSelect={() => {
               if (tier.id === "early-bird") recordEarlyBirdClick();
               setActiveTierId(tier.id);
