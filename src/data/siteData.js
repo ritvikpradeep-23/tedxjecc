@@ -3,9 +3,9 @@
 
 export const eventInfo = {
   name: "TEDxJEC Cheruthuruthy",
-  date: "Saturday, 10 October 2026",
+  date: "Wednesday, 16 December 2026",
   time: "10:00 AM – 1:20 PM",
-  venue: "Decinal Hall",
+  venue: "BSH",
   tagline: "Ideas worth spreading, right here on campus",
   contactEmail: "tedxjectcr@gmail.com",
   // Placeholder UPI ID for the ticket payment QR — swap for the real one
