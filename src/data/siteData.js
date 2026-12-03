@@ -163,7 +163,7 @@ export const openCallSpeakers = rawOpenCallSpeakers.map(withContact);
 
 // Early bird deadline, ISO format with the IST offset, e.g. "2026-09-30T23:59:00+05:30".
 // Leave empty to hide the countdown.
-export const earlyBirdEndsAt = "";
+export const earlyBirdEndsAt = "2026-12-07T23:59:59+05:30";
 
 export const ticketTiers = [
   {

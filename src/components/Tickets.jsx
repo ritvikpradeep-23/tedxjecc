@@ -291,17 +291,45 @@ function EarlyBirdTimer() {
   ];
 
   return (
-    <Reveal className="mb-10 rounded-xl border border-tedx-red/40 bg-tedx-red/5 p-5 sm:p-6">
-      <p className="text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Early bird ends in</p>
-      <div className="grid grid-cols-4 gap-3 sm:gap-5 max-w-md">
-        {parts.map(([label, value]) => (
-          <div key={label} className="text-center">
-            <span className="block font-brand text-white text-3xl sm:text-4xl font-extrabold tabular-nums">
-              {String(value).padStart(2, "0")}
-            </span>
-            <span className="block text-white/50 text-[10px] font-bold uppercase tracking-wide mt-1">{label}</span>
+    <Reveal className="mb-10">
+      <div className="relative overflow-hidden rounded-2xl border border-tedx-red/30 bg-tedx-black p-5 sm:p-7">
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-tedx-red/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div>
+            <p className="inline-flex items-center gap-2 text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em]">
+              <span className="relative flex w-2 h-2" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-tedx-red animate-ping opacity-75" />
+                <span className="relative w-2 h-2 rounded-full bg-tedx-red" />
+              </span>
+              Early bird ends in
+            </p>
+            <p className="font-display text-white/60 text-sm mt-1">Lock in ₹600 before the price goes up.</p>
           </div>
-        ))}
+
+          <div className="flex items-start gap-2 sm:gap-3" role="timer" aria-live="off">
+            {parts.map(([label, value], i) => (
+              <div key={label} className="flex items-start gap-2 sm:gap-3">
+                <div className="flex flex-col items-center">
+                  <div className="relative w-14 h-16 sm:w-16 sm:h-20 rounded-xl bg-tedx-charcoal border border-white/10 flex items-center justify-center overflow-hidden shadow-lg shadow-tedx-red/10">
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-black/60" aria-hidden="true" />
+                    <span className="font-brand text-white text-2xl sm:text-3xl font-extrabold tabular-nums">
+                      {String(value).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <span className="text-white/50 text-[10px] font-bold uppercase tracking-[0.15em] mt-2">{label}</span>
+                </div>
+                {i < parts.length - 1 && (
+                  <span className="text-tedx-red font-brand text-2xl sm:text-3xl font-extrabold leading-none mt-4 sm:mt-5" aria-hidden="true">
+                    :
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </Reveal>
   );
