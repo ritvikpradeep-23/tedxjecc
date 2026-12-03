@@ -3,6 +3,7 @@ import AdminLogin from "./AdminLogin";
 import ApplicationsTable from "./ApplicationsTable";
 import PendingTicketsTable from "./PendingTicketsTable";
 import OrdersTable from "./OrdersTable";
+import SiteSettingsForm from "./SiteSettingsForm";
 import { ticketTiers } from "../data/siteData";
 
 const POLL_INTERVAL_MS = 1000;
@@ -274,6 +275,8 @@ export default function AdminApp() {
             </button>
           </div>
         )}
+
+        <SiteSettingsForm />
 
         <PendingTicketsTable orders={pendingOrders} onReview={handleReviewOrder} />
 

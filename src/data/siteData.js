@@ -1,7 +1,9 @@
 // Central config for TEDxJEC Cheruthuruthy. Swap placeholder names/photos/copy with real
 // data as it becomes available — nothing elsewhere in the app should need to change.
 
-export const eventInfo = {
+import { siteOverrides } from "./overrides.js";
+
+const baseEventInfo = {
   name: "TEDxJEC Cheruthuruthy",
   date: "Wednesday, 16 December 2026",
   time: "10:00 AM – 1:20 PM",
@@ -13,6 +15,9 @@ export const eventInfo = {
   // live from this value plus each ticket's price.
   upiId: "tedxjec@upi",
 };
+
+// Admin-editable fields (see overrides.js) win over the defaults above.
+export const eventInfo = { ...baseEventInfo, ...siteOverrides.eventInfo };
 
 // Placeholder event theme — swap `name`/copy for the real one once decided.
 // Alternate placeholder names to consider: "Uncharted", "The Next Frontier", "Convergence".
@@ -161,9 +166,9 @@ export const openCallSpeakers = rawOpenCallSpeakers.map(withContact);
 
 // Early bird deadline, ISO format with the IST offset, e.g. "2026-09-30T23:59:00+05:30".
 // Leave empty to hide the countdown.
-export const earlyBirdEndsAt = "2026-12-07T23:59:59+05:30";
+export const earlyBirdEndsAt = siteOverrides.earlyBirdEndsAt;
 
-export const ticketTiers = [
+const baseTiers = [
   {
     id: "early-bird",
     name: "Early Bird",
@@ -179,6 +184,11 @@ export const ticketTiers = [
     perks: ["Full-day entry", "Refreshments included", "Participation certificate", "Reserved seating"],
   },
 ];
+
+export const ticketTiers = baseTiers.map((tier) => ({
+  ...tier,
+  price: siteOverrides.tierPrices?.[tier.id] ?? tier.price,
+}));
 
 // Tier 1 — overall event leadership. Displayed larger/more prominent than
 // the tier 2/3 team blocks below.

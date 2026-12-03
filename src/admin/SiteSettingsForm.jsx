@@ -1,0 +1,143 @@
+import { useEffect, useState } from "react";
+
+const FIELDS = [
+  { key: "date", label: "Event date", group: "eventInfo" },
+  { key: "time", label: "Event time", group: "eventInfo" },
+  { key: "venue", label: "Venue", group: "eventInfo" },
+  { key: "contactEmail", label: "Contact email", group: "eventInfo" },
+  { key: "upiId", label: "UPI ID (ticket QR)", group: "eventInfo" },
+];
+
+const inputClass =
+  "w-full bg-tedx-black border border-white/15 text-white placeholder-white/30 text-sm rounded-lg px-3 py-2";
+
+// Converts a stored ISO deadline into the value a datetime-local input needs
+// (IST wall-clock time, no offset).
+function toLocalInput(iso) {
+  if (!iso) return "";
+  const ist = new Date(new Date(iso).getTime() + 5.5 * 60 * 60 * 1000);
+  return ist.toISOString().slice(0, 16);
+}
+
+function fromLocalInput(value) {
+  if (!value) return "";
+  return `${value}:00+05:30`;
+}
+
+export default function SiteSettingsForm() {
+  const [form, setForm] = useState(null);
+  const [deadline, setDeadline] = useState("");
+  const [prices, setPrices] = useState({ "early-bird": "", normal: "" });
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState(null); // { type: 'error'|'success', text }
+
+  useEffect(() => {
+    fetch("/api/admin/settings", { credentials: "include" })
+      .then((r) => r.json())
+      .then(({ settings }) => {
+        if (!settings) return;
+        setForm(settings.eventInfo);
+        setDeadline(toLocalInput(settings.earlyBirdEndsAt));
+        setPrices(settings.tierPrices);
+      })
+      .catch(() => setNotice({ type: "error", text: "Could not load settings." }));
+  }, []);
+
+  if (!form) return null;
+
+  const setField = (key, value) => setForm((f) => ({ ...f, [key]: value }));
+
+  const handleSave = async () => {
+    setSaving(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "PUT",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          eventInfo: form,
+          earlyBirdEndsAt: fromLocalInput(deadline),
+          tierPrices: prices,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setNotice({ type: "error", text: data.error || "Could not save settings." });
+      } else {
+        setNotice({ type: "success", text: data.message || "Saved." });
+      }
+    } catch {
+      setNotice({ type: "error", text: "Network error. Settings were not saved." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <section className="mb-16 bg-tedx-charcoal border border-white/10 rounded-lg p-5">
+      <h2 className="text-white text-sm font-bold uppercase tracking-wide mb-1">Event settings</h2>
+      <p className="text-white/50 text-xs mb-5">
+        Saving commits these values to the site. It rebuilds automatically, so changes appear in a minute or two.
+      </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {FIELDS.map((f) => (
+          <label key={f.key} className="flex flex-col gap-1.5">
+            <span className="text-white/60 text-xs">{f.label}</span>
+            <input
+              type="text"
+              value={form[f.key] || ""}
+              onChange={(e) => setField(f.key, e.target.value)}
+              className={inputClass}
+            />
+          </label>
+        ))}
+
+        <label className="flex flex-col gap-1.5">
+          <span className="text-white/60 text-xs">Early-bird ends (IST, empty hides countdown)</span>
+          <input
+            type="datetime-local"
+            value={deadline}
+            onChange={(e) => setDeadline(e.target.value)}
+            className={inputClass}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1.5">
+          <span className="text-white/60 text-xs">Early Bird price</span>
+          <input
+            type="text"
+            value={prices["early-bird"]}
+            onChange={(e) => setPrices((p) => ({ ...p, "early-bird": e.target.value }))}
+            className={inputClass}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1.5">
+          <span className="text-white/60 text-xs">Normal Entry price</span>
+          <input
+            type="text"
+            value={prices.normal}
+            onChange={(e) => setPrices((p) => ({ ...p, normal: e.target.value }))}
+            className={inputClass}
+          />
+        </label>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving}
+          className="bg-tedx-red text-white text-xs font-semibold uppercase tracking-wide rounded-lg px-4 py-2 disabled:opacity-50 cursor-pointer"
+        >
+          {saving ? "Saving…" : "Save & publish"}
+        </button>
+        {notice && (
+          <span className={`text-sm ${notice.type === "error" ? "text-red-300" : "text-white/80"}`}>{notice.text}</span>
+        )}
+      </div>
+    </section>
+  );
+}
