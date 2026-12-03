@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { eventInfo, ticketTiers } from "../data/siteData";
+import { eventInfo, ticketTiers, earlyBirdEndsAt } from "../data/siteData";
 import Button from "./Button";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -270,6 +270,43 @@ function TicketFlow({ tier, onCancel }) {
   );
 }
 
+// Live countdown to the early-bird deadline. Renders nothing when no deadline
+// is set in siteData.js, or once the deadline has passed.
+function EarlyBirdTimer() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const end = earlyBirdEndsAt ? new Date(earlyBirdEndsAt).getTime() : NaN;
+  if (Number.isNaN(end) || end <= now) return null;
+
+  const total = Math.floor((end - now) / 1000);
+  const parts = [
+    ["Days", Math.floor(total / 86400)],
+    ["Hours", Math.floor((total % 86400) / 3600)],
+    ["Minutes", Math.floor((total % 3600) / 60)],
+    ["Seconds", total % 60],
+  ];
+
+  return (
+    <Reveal className="mb-10 rounded-xl border border-tedx-red/40 bg-tedx-red/5 p-5 sm:p-6">
+      <p className="text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Early bird ends in</p>
+      <div className="grid grid-cols-4 gap-3 sm:gap-5 max-w-md">
+        {parts.map(([label, value]) => (
+          <div key={label} className="text-center">
+            <span className="block font-brand text-white text-3xl sm:text-4xl font-extrabold tabular-nums">
+              {String(value).padStart(2, "0")}
+            </span>
+            <span className="block text-white/50 text-[10px] font-bold uppercase tracking-wide mt-1">{label}</span>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
+
 export default function Tickets() {
   const [activeTierId, setActiveTierId] = useState(null);
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
@@ -293,6 +330,8 @@ export default function Tickets() {
           </p>
         </Reveal>
       </div>
+
+      <EarlyBirdTimer />
 
       <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {ticketTiers.map((tier) => (

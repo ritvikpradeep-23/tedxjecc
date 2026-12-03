@@ -161,18 +161,22 @@ const rawOpenCallSpeakers = [
 export const featuredSpeakers = rawFeaturedSpeakers.map(withContact);
 export const openCallSpeakers = rawOpenCallSpeakers.map(withContact);
 
+// Early bird deadline, ISO format with the IST offset, e.g. "2026-09-30T23:59:00+05:30".
+// Leave empty to hide the countdown.
+export const earlyBirdEndsAt = "";
+
 export const ticketTiers = [
   {
-    id: "student",
-    name: "Student",
-    price: "₹100",
+    id: "early-bird",
+    name: "Early Bird",
+    price: "₹600",
     recommended: true,
     perks: ["Full-day entry", "Refreshments included", "Participation certificate"],
   },
   {
-    id: "guest",
-    name: "Guest / Public",
-    price: "₹100",
+    id: "normal",
+    name: "Normal Entry",
+    price: "₹800",
     recommended: false,
     perks: ["Full-day entry", "Refreshments included", "Participation certificate", "Reserved seating"],
   },
