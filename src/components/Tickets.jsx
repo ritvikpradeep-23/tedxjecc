@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { eventInfo, ticketTiers, earlyBirdEndsAt } from "../data/siteData";
 import { recordEarlyBirdClick } from "../lib/tracking.js";
+import EventCountdown from "./EventCountdown";
 import Button from "./Button";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -444,6 +445,7 @@ export default function Tickets() {
       )}
 
       <EarlyBirdTimer soldOut={earlySoldOut} seatsLeft={earlySeatsLeft} />
+      {earlyClosed && <EventCountdown />}
 
       <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {ticketTiers.map((tier) => (

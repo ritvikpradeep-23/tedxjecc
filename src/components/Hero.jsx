@@ -3,7 +3,6 @@ import { eventInfo, eventTheme } from "../data/siteData";
 import Button from "./Button";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
-import EventCountdown from "./EventCountdown";
 import { ExpandingCirclesPattern } from "./BackgroundPatterns";
 
 const themes = ["Technology", "Social Impact", "Science", "Art", "Personal Growth"];
@@ -92,10 +91,6 @@ export default function Hero() {
                 </div>
               ))}
             </dl>
-          </Reveal>
-
-          <Reveal delay={350}>
-            <EventCountdown />
           </Reveal>
 
           <Reveal delay={400}>
