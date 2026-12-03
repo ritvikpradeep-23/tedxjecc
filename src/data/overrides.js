@@ -4,13 +4,13 @@
 export const siteOverrides = {
   "eventInfo": {
     "date": "Wednesday, 16 December 2026",
-    "time": "10:00 AM – 1:20 PM",
+    "time": "10:00 AM – 3:00 PM",
     "venue": "BSH",
     "contactEmail": "tedxjectcr@gmail.com",
     "upiId": "tedxjec@upi",
     "tagline": "Ideas worth spreading, right here on campus"
   },
-  "earlyBirdEndsAt": "2026-12-07T23:59:59+05:30",
+  "earlyBirdEndsAt": "2026-12-07T23:59:00+05:30",
   "tierPrices": {
     "early-bird": "₹600",
     "normal": "₹800"
@@ -37,6 +37,37 @@ export const siteOverrides = {
       "href": "https://m.youtube.com/channel/UCEY94smZkN3wKll9uvV9avQ?ra=m"
     }
   ],
+  "navLinks": [
+    {
+      "label": "Theme",
+      "href": "#theme"
+    },
+    {
+      "label": "Speakers",
+      "href": "#speakers"
+    },
+    {
+      "label": "Tickets",
+      "href": "#tickets"
+    },
+    {
+      "label": "Team",
+      "href": "#team"
+    }
+  ],
+  "tierPerks": {
+    "early-bird": [
+      "Full-day entry",
+      "All talk sessions",
+      "Early-bird price locked in"
+    ],
+    "normal": [
+      "Full-day entry",
+      "All talk sessions",
+      "Access to every speaker"
+    ]
+  },
+  "footerLicence": "This independent TEDx event is operated under license from TED.",
   "leadership": {
     "description": "This tier holds overall responsibility for the event. They make the final calls and serve as the required liaison between TEDxJEC Cheruthuruthy and the institution, as well as the TEDx program itself.",
     "members": [
@@ -71,39 +102,60 @@ export const siteOverrides = {
       "head": {
         "name": "Pallavi V",
         "photo": "/team/core-pallavi.jpg",
-        "bio": "Pallavi V heads the Treasurer & Budgeting team, setting the direction and keeping everyone moving toward it together."
+        "bio": "Pallavi V heads the Treasurer & Budgeting team, setting the direction and keeping everyone moving toward it together.",
+        "talkTitle": "",
+        "talkDescription": "",
+        "longBio": ""
       },
       "coHeads": [],
       "members": [
         {
           "name": "Naina Nijo",
           "photo": "/team/sponsorship-naina.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Christaphar P N",
           "photo": "/team/sponsorship-christaphar.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Nafia Latheef",
           "photo": "/team/sponsorship-nafia.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Atheena Das C",
           "photo": "/team/sponsorship-atheena.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Neeraja K",
           "photo": "/team/sponsorship-neeraja.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Rosmy Jose C",
           "photo": "/team/sponsorship-rosmy.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         }
       ]
     },
@@ -117,125 +169,197 @@ export const siteOverrides = {
       "head": {
         "name": "Akash Aravind",
         "photo": "/team/core-akash.jpg",
-        "bio": "Akash Aravind heads the Logistics & Volunteering team, setting the direction and keeping everyone moving toward it together."
+        "bio": "Akash Aravind heads the Logistics & Volunteering team, setting the direction and keeping everyone moving toward it together.",
+        "talkTitle": "",
+        "talkDescription": "",
+        "longBio": ""
       },
       "coHeads": [
         {
           "name": "Muhammed Alsabith Abu",
           "photo": "/team/core-alsabith.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         }
       ],
       "members": [
         {
           "name": "Aravind K",
           "photo": "/team/volunteer-aravind.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Sreenandana M N",
           "photo": "/team/volunteer-sreenandhana.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Veenus C J",
           "photo": "/team/volunteer-veenus.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Laya Anna Aji",
           "photo": "/team/volunteer-laya.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Alna Rose Biju",
           "photo": "/team/volunteer-alna.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ann Mary p j",
           "photo": "/team/volunteer-annmary.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Fidhal Velsar",
           "photo": "/team/volunteer-fidhal.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Aleesha M B",
           "photo": "/team/volunteer-aleesha.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Manna Mariya Sheffy",
           "photo": "/team/volunteer-mannah.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Gagandas KK",
           "photo": "/team/volunteer-gagandas.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Meenakshi. M",
           "photo": "/team/volunteer-meenakshi.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Pavanya V",
           "photo": "/team/volunteer-pavanya.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ayisha nouriya P",
           "photo": "/team/volunteer-aysha.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ajay kumar M A",
           "photo": "/team/volunteer-ajay.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Avinash Rajan",
           "photo": "/team/volunteer-avinash.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Benson B Padua",
           "photo": "/team/volunteer-benson.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ahiya Thattil Shiji",
           "photo": "/team/volunteer-ahiya.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Rachel M P",
           "photo": "/team/volunteer-rachel.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ashtami A",
           "photo": "/team/volunteer-ashtami.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Aaniya Reeta",
           "photo": "/team/volunteer-aaniya.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Fayiza Faisal",
           "photo": "/team/volunteer-fayiza.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Ann Mariya Thomas",
           "photo": "/team/volunteer-ann-mariya.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         }
       ]
     },
@@ -249,49 +373,76 @@ export const siteOverrides = {
       "head": {
         "name": "Ritvik Pradeep",
         "photo": "/team/core-rithvik.jpg",
-        "bio": "Ritvik Pradeep heads the Outreach team, setting the direction and keeping everyone moving toward it together."
+        "bio": "Ritvik Pradeep heads the Outreach team, setting the direction and keeping everyone moving toward it together.",
+        "talkTitle": "",
+        "talkDescription": "",
+        "longBio": ""
       },
       "coHeads": [],
       "members": [
         {
           "name": "Yeldho",
           "photo": "/team/outreach-yeldho.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Vaishag",
           "photo": "/team/outreach-vaishag.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Staffan",
           "photo": "/team/outreach-staffan.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Shehzad",
           "photo": "/team/outreach-shehzad.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Athira",
           "photo": "/team/outreach-athira.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Anas",
           "photo": "/team/outreach-anas.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Alan",
           "photo": "/team/outreach-alan.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         },
         {
           "name": "Aadyth",
           "photo": "/team/outreach-aadyth.jpg",
-          "bio": ""
+          "bio": "",
+          "talkTitle": "",
+          "talkDescription": "",
+          "longBio": ""
         }
       ]
     }
@@ -377,36 +528,5 @@ export const siteOverrides = {
       "talkDescription": "",
       "longBio": ""
     }
-  ],
-  "navLinks": [
-    {
-      "label": "Theme",
-      "href": "#theme"
-    },
-    {
-      "label": "Speakers",
-      "href": "#speakers"
-    },
-    {
-      "label": "Tickets",
-      "href": "#tickets"
-    },
-    {
-      "label": "Team",
-      "href": "#team"
-    }
-  ],
-  "tierPerks": {
-    "early-bird": [
-      "Full-day entry",
-      "All talk sessions",
-      "Early-bird price locked in"
-    ],
-    "normal": [
-      "Full-day entry",
-      "All talk sessions",
-      "Access to every speaker"
-    ]
-  },
-  "footerLicence": "This independent TEDx event is operated under license from TED."
+  ]
 };
