@@ -401,7 +401,10 @@ export default function Tickets() {
   const earlySoldOut = Boolean(earlyStatus && earlyStatus.earlyBirdApproved >= earlyStatus.earlyBirdCap);
   const earlyDeadlinePassed = Boolean(earlyBirdEndsAt) && Date.parse(earlyBirdEndsAt) <= Date.now();
   const earlyClosed = earlySoldOut || earlyDeadlinePassed;
-  const earlySeatsLeft = earlyStatus ? Math.max(0, earlyStatus.earlyBirdCap - earlyStatus.earlyBirdApproved) : null;
+  const totalSeatsLeft = earlyStatus ? Math.max(0, earlyStatus.totalCap - earlyStatus.totalTaken) : null;
+  const earlySeatsLeft = earlyStatus
+    ? Math.min(Math.max(0, earlyStatus.earlyBirdCap - earlyStatus.earlyBirdApproved), totalSeatsLeft)
+    : null;
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
   const registerRef = useRef(null);
 
@@ -429,7 +432,7 @@ export default function Tickets() {
               <span className="absolute inset-0 rounded-full bg-tedx-red animate-ping opacity-75" />
               <span className="relative w-2 h-2 rounded-full bg-tedx-red" />
             </span>
-            Only 100–120 seats available
+            {totalSeatsLeft === null ? "Seats are limited" : totalSeatsLeft === 0 ? "All seats are sold out" : `Only ${totalSeatsLeft} of 100 seats left`}
           </p>
         </Reveal>
       </div>

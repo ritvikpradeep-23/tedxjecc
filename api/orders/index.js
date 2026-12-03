@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { getDb } from "../../lib/db.js";
 import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
-import { ticketTiers, EARLY_BIRD_CAP } from "../../src/data/siteData.js";
+import { ticketTiers, EARLY_BIRD_CAP, TOTAL_SEAT_CAP } from "../../src/data/siteData.js";
 
 export default async function handler(req, res) {
   try {
@@ -41,6 +41,13 @@ export default async function handler(req, res) {
       const knownTier = ticketTiers.find((t) => t.name === tier);
       if (!knownTier || knownTier.price !== price) {
         res.status(400).json({ error: "Invalid ticket tier or price." });
+        return;
+      }
+
+      // Whole-event cap: all tiers together, rejected orders free their seat.
+      const totalTaken = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE status != 'rejected'");
+      if (Number(totalTaken.rows[0]?.n || 0) >= TOTAL_SEAT_CAP) {
+        res.status(409).json({ error: "Tickets are sold out." });
         return;
       }
 
@@ -90,10 +97,13 @@ export default async function handler(req, res) {
       if (params.get("public") === "1") {
         const count = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status != 'rejected'");
         const approved = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'approved'");
+        const totalTaken = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE status != 'rejected'");
         res.status(200).json({
           earlyBirdSold: Number(count.rows[0]?.n || 0),
           earlyBirdApproved: Number(approved.rows[0]?.n || 0),
           earlyBirdCap: EARLY_BIRD_CAP,
+          totalTaken: Number(totalTaken.rows[0]?.n || 0),
+          totalCap: TOTAL_SEAT_CAP,
         });
         return;
       }

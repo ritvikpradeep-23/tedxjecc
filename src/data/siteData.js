@@ -86,6 +86,9 @@ const baseTiers = [
 // Maximum number of Early Bird registrations. Enforced by the orders API.
 export const EARLY_BIRD_CAP = 30;
 
+// Total seats for the whole event, across all tiers.
+export const TOTAL_SEAT_CAP = 100;
+
 export const ticketTiers = baseTiers.map((tier) => ({
   ...tier,
   price: siteOverrides.tierPrices?.[tier.id] ?? tier.price,
