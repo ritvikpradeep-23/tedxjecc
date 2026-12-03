@@ -102,7 +102,7 @@ const rawFeaturedSpeakers = [
   },
   {
     name: "Bashid Basheer",
-    photo: "",
+    photo: "/speakers/bashid-basheer.jpg",
     bio: "Film",
     talkTitle: "",
     talkDescription: "",
@@ -129,7 +129,7 @@ const rawOpenCallSpeakers = [
   },
   {
     name: "Shibin R",
-    photo: "",
+    photo: "/speakers/shibin-r.jpg",
     bio: "Entrepreneur",
     talkTitle: "",
     talkDescription: "",
