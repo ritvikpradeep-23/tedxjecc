@@ -295,9 +295,17 @@ const rawTier2Teams = [
       "Works an assigned station on event day — door, registration, seating, or hospitality — and does whatever that shift needs in the moment.",
     head: { name: "Muhammed Alsabith Abu", photo: "", ...anonContact },
     members: [
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Sreenandana M N", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Laya Anna Aji", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ann Mary p j", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Aleesha M B", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Gagandas KK", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Pavanya V", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ajay kumar M A", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Benson B Padua", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Rachel M P", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Aaniya Reeta", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ann Mariya Thomas", photo: "", bio: ANON_BIO, ...anonContact },
     ],
   },
   {
@@ -310,7 +318,19 @@ const rawTier2Teams = [
     memberDescription:
       "Helps move, set up and pack down equipment and supplies, and runs errands wherever the day needs them.",
     head: { name: "Akash Aravind", photo: "", ...anonContact },
-    members: [],
+    members: [
+      { name: "Aravind K", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Veenus C J", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Alna Rose Biju", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Fidhal Velsar", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Manna Mariya Sheffy", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Meenakshi. M", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ayisha nouriya P", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Avinash Rajan", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ahiya Thattil Shiji", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Ashtami A", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Fayiza Faisal", photo: "", bio: ANON_BIO, ...anonContact },
+    ],
   },
 ];
 
