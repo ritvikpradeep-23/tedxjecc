@@ -283,9 +283,12 @@ const rawTier2Teams = [
       "Tracks incoming and outgoing payments day to day and helps with sponsor outreach — cold emails, follow-ups, keeping the numbers straight.",
     head: { name: "Pallavi V", photo: "/team/core-pallavi.jpg", ...anonContact },
     members: [
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
-      { name: "TBD", photo: "", bio: ANON_BIO, ...anonContact },
+      { name: "Naina Nijo", photo: "/team/sponsorship-naina.jpg", bio: ANON_BIO, ...anonContact },
+      { name: "Christaphar P N", photo: "/team/sponsorship-christaphar.jpg", bio: ANON_BIO, ...anonContact },
+      { name: "Nafia Latheef", photo: "/team/sponsorship-nafia.jpg", bio: ANON_BIO, ...anonContact },
+      { name: "Atheena Das C", photo: "/team/sponsorship-atheena.jpg", bio: ANON_BIO, ...anonContact },
+      { name: "Neeraja K", photo: "/team/sponsorship-neeraja.jpg", bio: ANON_BIO, ...anonContact },
+      { name: "Rosmy Jose C", photo: "/team/sponsorship-rosmy.jpg", bio: ANON_BIO, ...anonContact },
     ],
   },
   {
@@ -322,12 +325,6 @@ const rawTier2Teams = [
       { name: "Aaniya Reeta", photo: "/team/volunteer-aaniya.jpg", bio: ANON_BIO, ...anonContact },
       { name: "Fayiza Faisal", photo: "/team/volunteer-fayiza.jpg", bio: ANON_BIO, ...anonContact },
       { name: "Ann Mariya Thomas", photo: "/team/volunteer-ann-mariya.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Naina Nijo", photo: "/team/sponsorship-naina.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Christaphar P N", photo: "/team/sponsorship-christaphar.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Nafia Latheef", photo: "/team/sponsorship-nafia.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Atheena Das C", photo: "/team/sponsorship-atheena.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Neeraja K", photo: "/team/sponsorship-neeraja.jpg", bio: ANON_BIO, ...anonContact },
-      { name: "Rosmy Jose C", photo: "/team/sponsorship-rosmy.jpg", bio: ANON_BIO, ...anonContact },
     ],
   },
 ];
