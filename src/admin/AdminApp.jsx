@@ -282,6 +282,27 @@ export default function AdminApp() {
           orders={orders}
           onReview={handleReviewOrder}
           onDelete={handleDeleteOrder}
+          onResend={async (id) => {
+            setReviewNotice(null);
+            const res = await fetch(`/api/orders/${id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ resend: true }),
+            });
+            const data = await res.json().catch(() => ({}));
+            setReviewNotice(
+              res.ok && data.emailSent
+                ? { type: "success", text: "Ticket email sent." }
+                : { type: "error", text: `Ticket email failed${data.reason || data.error ? `: ${data.reason || data.error}` : "."}` }
+            );
+          }}
+          onDeleteAll={async () => {
+            const res = await fetch("/api/orders?all=1", { method: "DELETE", credentials: "include" });
+            const data = await res.json().catch(() => ({}));
+            setReviewNotice(res.ok ? { type: "success", text: `Deleted ${data.deleted} registration(s).` } : { type: "error", text: data.error || "Could not delete responses." });
+            loadData();
+          }}
           onDeleteTests={async () => {
             const res = await fetch("/api/orders?test=1", { method: "DELETE", credentials: "include" });
             const data = await res.json().catch(() => ({}));

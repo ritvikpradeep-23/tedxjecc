@@ -97,7 +97,14 @@ export default async function handler(req, res) {
         res.status(401).json({ error: "Unauthorized" });
         return;
       }
-      if (new URL(req.url, "http://localhost").searchParams.get("test") !== "1") {
+      const params = new URL(req.url, "http://localhost").searchParams;
+      // ?all=1 wipes every registration (used by "Delete all responses").
+      if (params.get("all") === "1") {
+        const result = await db.execute("DELETE FROM ticket_orders");
+        res.status(200).json({ ok: true, deleted: Number(result.rowsAffected || 0) });
+        return;
+      }
+      if (params.get("test") !== "1") {
         res.status(400).json({ error: "Only test orders can be deleted here." });
         return;
       }

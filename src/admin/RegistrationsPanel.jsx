@@ -30,7 +30,7 @@ function Pill({ active, onClick, children }) {
   );
 }
 
-export default function RegistrationsPanel({ orders, onReview, onDelete, onDeleteTests, totalRevenue }) {
+export default function RegistrationsPanel({ orders, onReview, onDelete, onDeleteTests, onDeleteAll, onResend, totalRevenue }) {
   const [status, setStatus] = useState("all");
   const [tier, setTier] = useState("all");
   const [query, setQuery] = useState("");
@@ -65,15 +65,26 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
       <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
         <div>
           <h2 className="text-white text-lg font-bold">Registrations ({real.length})</h2>
-          <button
-            type="button"
-            onClick={() => {
-              if (window.confirm("Delete ALL test orders? Real registrations are not touched. This cannot be undone.")) onDeleteTests();
-            }}
-            className="mt-2 text-xs font-semibold text-red-300 border border-red-300/30 rounded-lg px-3 py-1.5 cursor-pointer"
-          >
-            Delete test orders
-          </button>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm("Delete ALL test orders? Real registrations are not touched. This cannot be undone.")) onDeleteTests();
+              }}
+              className="text-xs font-semibold text-red-300 border border-red-300/30 rounded-lg px-3 py-1.5 cursor-pointer"
+            >
+              Delete test orders
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm("Delete ALL registrations, including real ones? This cannot be undone.")) onDeleteAll();
+              }}
+              className="text-xs font-semibold text-white bg-red-700 rounded-lg px-3 py-1.5 cursor-pointer"
+            >
+              Delete all responses
+            </button>
+          </div>
           <p className="text-white/50 text-xs mt-1">
             Early Bird seats approved: <strong className="text-white">{earlyApproved} of {EARLY_BIRD_CAP}</strong> ·
             submitted: <strong className="text-white">{early.length}</strong> · revenue:{" "}
@@ -183,6 +194,15 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
                       >
                         Reject
                       </button>
+                      {current === "approved" && (
+                        <button
+                          type="button"
+                          onClick={() => onResend(o.id)}
+                          className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 cursor-pointer"
+                        >
+                          Email ticket
+                        </button>
+                      )}
                       <button
                         type="button"
                         disabled={busy}

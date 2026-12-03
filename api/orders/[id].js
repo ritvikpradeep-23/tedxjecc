@@ -19,7 +19,20 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "PATCH") {
-      const { status, checkedIn } = req.body || {};
+      const { status, checkedIn, resend } = req.body || {};
+
+      // Re-send the ticket email for an already-approved order.
+      if (resend === true) {
+        const found = await db.execute({ sql: "SELECT * FROM ticket_orders WHERE id = ?", args: [id] });
+        const order = found.rows[0];
+        if (!order || order.status !== "approved") {
+          res.status(400).json({ error: "Only approved tickets can be emailed." });
+          return;
+        }
+        const sent = await sendTicketEmail(order);
+        res.status(200).json({ ok: true, emailSent: sent.sent, reason: sent.reason || null });
+        return;
+      }
 
       // Manual override for the check-in dashboard — lets an admin correct a
       // missed/mistaken scan by hand. Uses the same datetime('now') format
