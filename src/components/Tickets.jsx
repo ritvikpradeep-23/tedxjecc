@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
 import { eventInfo, ticketTiers, earlyBirdEndsAt } from "../data/siteData";
 import { recordEarlyBirdClick } from "../lib/tracking.js";
 import EventCountdown from "./EventCountdown";
@@ -87,28 +86,17 @@ function priceDigits(price) {
   return (price.match(/\d+/g) || []).join("");
 }
 
-function PaymentQr({ tier }) {
-  const [qrSrc, setQrSrc] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const upiLink = `upi://pay?pa=${encodeURIComponent(eventInfo.upiId)}&pn=${encodeURIComponent(
-      eventInfo.name
-    )}&am=${encodeURIComponent(priceDigits(tier.price))}&cu=INR&tn=${encodeURIComponent(
-      `Ticket-${tier.name}`
-    )}`;
-    QRCode.toDataURL(upiLink, { margin: 1, width: 220, color: { dark: "#0d0d0d", light: "#ffffff" } })
-      .then((src) => !cancelled && setQrSrc(src))
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [tier]);
-
-  if (!qrSrc) {
-    return <div className="w-40 h-40 rounded-lg bg-white/10 animate-pulse" />;
-  }
-  return <img src={qrSrc} alt="UPI payment QR code" width={160} height={160} className="rounded-lg border-4 border-white" />;
+// Shows the PhonePe scanner image the team uploaded (public/images/phonepe-scanner.jpg).
+// The amount is not encoded in this image, so the payer types the ticket price.
+function PaymentQr() {
+  return (
+    <img
+      src="/images/phonepe-scanner.jpg"
+      alt="PhonePe payment scanner"
+      width={200}
+      className="rounded-lg border-4 border-white w-[200px] h-auto"
+    />
+  );
 }
 
 // The registration flow itself — name/email, then UPI QR + screenshot
@@ -217,7 +205,7 @@ function TicketFlow({ tier, onCancel }) {
       {stage === "payment" && (
         <form onSubmit={handleSubmitPayment} className="flex flex-col gap-4">
           <div className="flex flex-col items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4 text-center">
-            <PaymentQr tier={tier} />
+            <PaymentQr />
             <p className="text-white/70 text-xs">
               Scan to pay <span className="text-white font-bold">{tier.price}</span> via UPI
             </p>
