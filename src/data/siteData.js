@@ -17,10 +17,10 @@ export const eventInfo = {
 // Placeholder event theme — swap `name`/copy for the real one once decided.
 // Alternate placeholder names to consider: "Uncharted", "The Next Frontier", "Convergence".
 export const eventTheme = {
-  name: "Beyond Boundaries",
+  name: "Beautiful Friction",
   oneLiner: "Exploring the ideas that push past what we think is possible.",
   description:
-    "Beyond Boundaries is about the limits we stop noticing after a while — in technology, in society, in ourselves. This year's speakers don't treat those limits as fixed; some will challenge them outright, others will simply follow a question further than most people bother to. Either way, the theme is less a topic than an attitude — curiosity that doesn't stop at the edge of the known.",
+    "Beautiful Friction is about the limits we stop noticing after a while — in technology, in society, in ourselves. This year's speakers don't treat those limits as fixed; some will challenge them outright, others will simply follow a question further than most people bother to. Either way, the theme is less a topic than an attitude — curiosity that doesn't stop at the edge of the known.",
   disciplines: ["Technology", "Social Impact", "Science", "Art", "Personal Growth"],
 };
 
