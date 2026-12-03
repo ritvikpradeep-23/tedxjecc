@@ -278,7 +278,18 @@ export default function AdminApp() {
 
         <SiteSettingsForm />
 
-        <RegistrationsPanel orders={orders} onReview={handleReviewOrder} onDelete={handleDeleteOrder} totalRevenue={totalRevenue} />
+        <RegistrationsPanel
+          orders={orders}
+          onReview={handleReviewOrder}
+          onDelete={handleDeleteOrder}
+          onDeleteTests={async () => {
+            const res = await fetch("/api/orders?test=1", { method: "DELETE", credentials: "include" });
+            const data = await res.json().catch(() => ({}));
+            setReviewNotice(res.ok ? { type: "success", text: `Deleted ${data.deleted} test order(s).` } : { type: "error", text: data.error || "Could not delete test orders." });
+            loadData();
+          }}
+          totalRevenue={totalRevenue}
+        />
 
         <PendingTicketsTable orders={pendingOrders} onReview={handleReviewOrder} />
 

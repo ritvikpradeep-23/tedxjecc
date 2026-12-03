@@ -91,6 +91,21 @@ export default async function handler(req, res) {
       return;
     }
 
+    // Admin: remove only the test orders created by the admin test-ticket tool.
+    if (req.method === "DELETE") {
+      if (!isAuthenticated(req)) {
+        res.status(401).json({ error: "Unauthorized" });
+        return;
+      }
+      if (new URL(req.url, "http://localhost").searchParams.get("test") !== "1") {
+        res.status(400).json({ error: "Only test orders can be deleted here." });
+        return;
+      }
+      const result = await db.execute("DELETE FROM ticket_orders WHERE is_test = 1");
+      res.status(200).json({ ok: true, deleted: Number(result.rowsAffected || 0) });
+      return;
+    }
+
     if (req.method === "GET") {
       const params = new URL(req.url, "http://localhost").searchParams;
       // Public: how many Early Bird seats are taken, so the page can show sold out.
