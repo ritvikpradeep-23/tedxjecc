@@ -24,10 +24,86 @@ function fromLocalInput(value) {
   return `${value}:00+05:30`;
 }
 
+const EMPTY_SPEAKER = { name: "", photo: "", bio: "", talkTitle: "", talkDescription: "", longBio: "" };
+
+const SPEAKER_INPUTS = [
+  { key: "name", label: "Name" },
+  { key: "bio", label: "Role / tagline (shown in red)" },
+  { key: "photo", label: "Photo path, e.g. /speakers/name.jpg" },
+  { key: "talkTitle", label: "Talk title (optional)" },
+  { key: "talkDescription", label: "Talk description (optional)", multiline: true },
+  { key: "longBio", label: "Full bio (optional)", multiline: true },
+];
+
+function SpeakerEditor({ speakers, onChange }) {
+  const update = (index, key, value) =>
+    onChange(speakers.map((s, i) => (i === index ? { ...s, [key]: value } : s)));
+  const move = (index, delta) => {
+    const next = [...speakers];
+    const target = index + delta;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  };
+  const remove = (index) => onChange(speakers.filter((_, i) => i !== index));
+
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between mb-3">
+        <h3 className="text-white text-xs font-bold uppercase tracking-wide">Speakers ({speakers.length})</h3>
+        <button
+          type="button"
+          onClick={() => onChange([...speakers, { ...EMPTY_SPEAKER }])}
+          className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 cursor-pointer"
+        >
+          + Add speaker
+        </button>
+      </div>
+      <div className="flex flex-col gap-4">
+        {speakers.map((speaker, index) => (
+          <div key={index} className="border border-white/10 rounded-lg p-4 bg-tedx-black">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-white/50 text-xs">#{index + 1}</span>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => move(index, -1)} disabled={index === 0} className="text-xs text-white/70 border border-white/15 rounded px-2 py-1 disabled:opacity-30 cursor-pointer">↑</button>
+                <button type="button" onClick={() => move(index, 1)} disabled={index === speakers.length - 1} className="text-xs text-white/70 border border-white/15 rounded px-2 py-1 disabled:opacity-30 cursor-pointer">↓</button>
+                <button type="button" onClick={() => remove(index)} className="text-xs text-red-300 border border-red-300/30 rounded px-2 py-1 cursor-pointer">Remove</button>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {SPEAKER_INPUTS.map((f) => (
+                <label key={f.key} className={`flex flex-col gap-1.5 ${f.multiline ? "sm:col-span-2" : ""}`}>
+                  <span className="text-white/60 text-xs">{f.label}</span>
+                  {f.multiline ? (
+                    <textarea
+                      rows={3}
+                      value={speaker[f.key] || ""}
+                      onChange={(e) => update(index, f.key, e.target.value)}
+                      className={inputClass}
+                    />
+                  ) : (
+                    <input
+                      type="text"
+                      value={speaker[f.key] || ""}
+                      onChange={(e) => update(index, f.key, e.target.value)}
+                      className={inputClass}
+                    />
+                  )}
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function SiteSettingsForm() {
   const [form, setForm] = useState(null);
   const [deadline, setDeadline] = useState("");
   const [prices, setPrices] = useState({ "early-bird": "", normal: "" });
+  const [speakers, setSpeakers] = useState([]);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null); // { type: 'error'|'success', text }
 
@@ -39,6 +115,7 @@ export default function SiteSettingsForm() {
         setForm(settings.eventInfo);
         setDeadline(toLocalInput(settings.earlyBirdEndsAt));
         setPrices(settings.tierPrices);
+        setSpeakers(settings.speakers || []);
       })
       .catch(() => setNotice({ type: "error", text: "Could not load settings." }));
   }, []);
@@ -59,6 +136,7 @@ export default function SiteSettingsForm() {
           eventInfo: form,
           earlyBirdEndsAt: fromLocalInput(deadline),
           tierPrices: prices,
+          speakers,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -124,6 +202,8 @@ export default function SiteSettingsForm() {
           />
         </label>
       </div>
+
+      <SpeakerEditor speakers={speakers} onChange={setSpeakers} />
 
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button

@@ -32,7 +32,7 @@ export default function SpeakerCard({ speaker, delay = 0 }) {
           <div className="px-1.5 pb-2">
             <h3 className="text-white font-bold text-base leading-snug">{speaker.name}</h3>
             <p className="text-tedx-red text-[11px] font-semibold uppercase tracking-[0.12em] mt-1">{speaker.bio}</p>
-            <p className="text-white/55 text-sm mt-2 leading-snug">{speaker.talkTitle || "Talk to be announced"}</p>
+            {speaker.talkTitle && <p className="text-white/55 text-sm mt-2 leading-snug">{speaker.talkTitle}</p>}
           </div>
         </button>
       </Reveal>

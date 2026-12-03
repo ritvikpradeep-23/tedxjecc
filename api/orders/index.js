@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { getDb } from "../../lib/db.js";
 import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
-import { ticketTiers } from "../../src/data/siteData.js";
+import { ticketTiers, EARLY_BIRD_CAP } from "../../src/data/siteData.js";
 
 export default async function handler(req, res) {
   try {
@@ -21,6 +21,18 @@ export default async function handler(req, res) {
       if (!knownTier || knownTier.price !== price) {
         res.status(400).json({ error: "Invalid ticket tier or price." });
         return;
+      }
+
+      // Early Bird is capped; rejected orders free their seat again.
+      if (knownTier.id === "early-bird") {
+        const count = await db.execute({
+          sql: "SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = ? AND status != rejected",
+          args: [knownTier.name],
+        });
+        if (Number(count.rows[0]?.n || 0) >= EARLY_BIRD_CAP) {
+          res.status(409).json({ error: "Early Bird seats are sold out. Please register for Normal Entry." });
+          return;
+        }
       }
 
       const uuid = crypto.randomUUID();

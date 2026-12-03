@@ -75,94 +75,8 @@ function withContact(person) {
 const ANON_BIO = "To be announced";
 const anonContact = { linkedin: "", whatsapp: "", email: "" };
 
-const rawFeaturedSpeakers = [
-  {
-    name: "Lenaa",
-    photo: "/speakers/lenaa.jpg",
-    bio: "Film",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Sini Raj",
-    photo: "/speakers/sini-raj.jpg",
-    bio: "AI",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Nikhil Isaac",
-    photo: "/speakers/nikhil-isaac.jpg",
-    bio: "Finance",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Bashid Basheer",
-    photo: "/speakers/bashid-basheer.jpg",
-    bio: "Film",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Vysakh",
-    photo: "/speakers/vysakh.jpg",
-    bio: "Sports",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-];
-
-const rawOpenCallSpeakers = [
-  {
-    name: "Akash Akhilesh",
-    photo: "/speakers/akash-akhilesh.jpg",
-    bio: "Entrepreneur",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Shibin R",
-    photo: "/speakers/shibin-r.jpg",
-    bio: "Entrepreneur",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Edwin Sajeev",
-    photo: "/speakers/edwin-sajeev.jpg",
-    bio: "Fitness",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Shabin Samsudheen",
-    photo: "/speakers/shabin-samsudheen.jpg",
-    bio: "Travel",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-  {
-    name: "Preethi S",
-    photo: "/speakers/preethi-s.jpg",
-    bio: "Animal Shelter Founder",
-    talkTitle: "",
-    talkDescription: "",
-    longBio: "To be announced",
-  },
-];
-
-export const featuredSpeakers = rawFeaturedSpeakers.map(withContact);
-export const openCallSpeakers = rawOpenCallSpeakers.map(withContact);
+// Speakers come from the admin-editable overrides (see overrides.js).
+export const speakers = siteOverrides.speakers.map(withContact);
 
 // Early bird deadline, ISO format with the IST offset, e.g. "2026-09-30T23:59:00+05:30".
 // Leave empty to hide the countdown.
@@ -184,6 +98,9 @@ const baseTiers = [
     perks: ["Full-day entry", "All talk sessions", "Access to every speaker"],
   },
 ];
+
+// Maximum number of Early Bird registrations. Enforced by the orders API.
+export const EARLY_BIRD_CAP = 30;
 
 export const ticketTiers = baseTiers.map((tier) => ({
   ...tier,
