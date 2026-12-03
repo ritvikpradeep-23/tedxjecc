@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import MailDraft from "./MailDraft";
 
 const EARLY_BIRD_CAP = 30;
 
@@ -35,6 +36,7 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
   const [tier, setTier] = useState("all");
   const [query, setQuery] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const [mailFor, setMailFor] = useState(null);
 
   // Test orders take real seats on the public counter, so list them too (marked TEST).
   const real = orders;
@@ -198,6 +200,13 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
                       >
                         Reject
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setMailFor(o)}
+                        className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 cursor-pointer"
+                      >
+                        Mail draft
+                      </button>
                       {current === "approved" && (
                         <button
                           type="button"
@@ -225,6 +234,7 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
           </tbody>
         </table>
       </div>
+      {mailFor && <MailDraft order={mailFor} onClose={() => setMailFor(null)} />}
     </section>
   );
 }
