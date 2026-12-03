@@ -110,10 +110,10 @@ export default function Hero() {
         </Reveal>
       </div>
       <div className="relative border-y border-white/10 bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white/50 uppercase">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:justify-center sm:items-center sm:gap-x-5 text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white/50 uppercase text-center">
           {themes.map((t, i) => (
-            <span key={t} className="flex items-center gap-5">
-              {i > 0 && <span className="text-tedx-red" aria-hidden="true">×</span>}
+            <span key={t} className={`flex items-center justify-center gap-5 ${i === themes.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}>
+              {i > 0 && <span className="hidden sm:inline text-tedx-red" aria-hidden="true">×</span>}
               {t}
             </span>
           ))}
