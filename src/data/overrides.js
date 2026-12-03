@@ -8,7 +8,8 @@ export const siteOverrides = {
     "venue": "BSH",
     "contactEmail": "tedxjectcr@gmail.com",
     "upiId": "tedxjec@upi",
-    "tagline": "Ideas worth spreading, right here on campus"
+    "tagline": "Ideas worth spreading, right here on campus",
+    "startsAt": "2026-12-16T10:00:00+05:30"
   },
   "earlyBirdEndsAt": "2026-12-07T23:59:00+05:30",
   "tierPrices": {

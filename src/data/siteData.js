@@ -66,6 +66,9 @@ export const speakers = siteOverrides.speakers.map(withContact);
 // Leave empty to hide the countdown.
 export const earlyBirdEndsAt = siteOverrides.earlyBirdEndsAt;
 
+// Event start (IST), used for the hero countdown.
+export const eventStartsAt = siteOverrides.eventInfo.startsAt;
+
 const baseTiers = [
   {
     id: "early-bird",
