@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { getDb } from "../../lib/db.js";
 import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
+import { ticketTiers } from "../../src/data/siteData.js";
 
 export default async function handler(req, res) {
   try {
@@ -11,6 +12,14 @@ export default async function handler(req, res) {
       const { buyerName, email, tier, price, screenshotBase64, transactionRef } = req.body || {};
       if (!buyerName || !email || !tier || !price || !screenshotBase64) {
         res.status(400).json({ error: "Missing required fields." });
+        return;
+      }
+
+      // Never trust the client's price: the tier and its price must match the
+      // site's own tier list, or the order is rejected.
+      const knownTier = ticketTiers.find((t) => t.name === tier);
+      if (!knownTier || knownTier.price !== price) {
+        res.status(400).json({ error: "Invalid ticket tier or price." });
         return;
       }
 
