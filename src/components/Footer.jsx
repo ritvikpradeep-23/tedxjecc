@@ -4,62 +4,59 @@ import Logo from "./Logo";
 export default function Footer() {
   return (
     <footer className="relative bg-tedx-black border-t border-white/10 px-6 sm:px-8 pt-16 pb-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-          <div className="md:col-span-5">
-            <a href="#hero" aria-label="TEDxJEC Cheruthuruthy — back to top" className="text-2xl sm:text-3xl">
+      <div className="max-w-7xl mx-auto flex flex-col gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr_1fr] gap-10">
+          <div>
+            <a href="#hero" aria-label="TEDxJEC Cheruthuruthy — back to top" className="inline-block">
               <Logo className="h-16 w-auto" />
             </a>
-            <p className="text-white/50 text-sm mt-5 max-w-xs leading-relaxed">{eventInfo.tagline}.</p>
+            <p className="text-white/50 text-sm mt-4 max-w-xs leading-relaxed">{eventInfo.tagline}.</p>
           </div>
 
-          <div className="md:col-span-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">Explore</h2>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="inline-flex items-center min-h-[44px] text-white/75 text-sm font-medium hover:text-tedx-red transition-colors">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col gap-2.5">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40 mb-1">Explore</h2>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex items-center min-h-[40px] text-white/75 text-sm font-medium hover:text-tedx-red transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
 
-          <div className="md:col-span-4">
-            <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">Contact</h2>
+          <div className="flex flex-col gap-2.5">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40 mb-1">Contact</h2>
             <a
               href={`mailto:${eventInfo.contactEmail}`}
-              className="inline-flex items-center min-h-[44px] mt-2 text-white text-sm font-semibold hover:text-tedx-red transition-colors break-all"
+              className="inline-flex items-center min-h-[40px] text-white text-sm font-semibold break-all hover:text-tedx-red transition-colors"
             >
               {eventInfo.contactEmail}
             </a>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {socialLinks.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target={social.href.startsWith("http") ? "_blank" : undefined}
-                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center min-h-[44px] rounded-md border border-white/15 px-4 text-white/70 text-xs font-semibold hover:border-tedx-red hover:text-white transition-colors"
-                  >
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[40px] text-white/75 text-sm font-medium hover:text-tedx-red transition-colors"
+              >
+                {social.label}
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/40">
+        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/40">
           <p>This independent TEDx event is operated under license from TED.</p>
           <a
             href="https://www.ted.com/tedx"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            className="inline-flex items-center min-h-[40px] text-white/60 hover:text-white transition-colors"
           >
-            <span className="inline-flex items-center min-h-[44px]">Learn more about TEDx →</span>
+            Learn more about TEDx →
           </a>
         </div>
       </div>

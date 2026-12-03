@@ -31,12 +31,8 @@ function CheckIcon() {
 function TierCard({ tier, active, onSelect }) {
   return (
     <div
-      className={`relative flex flex-col rounded-xl border p-6 sm:p-8 transition-colors duration-300 ${
-        active
-          ? "border-tedx-red bg-tedx-black"
-          : tier.recommended
-            ? "border-white/25 bg-tedx-black"
-            : "border-white/10 bg-tedx-black/60"
+      className={`card-glass relative flex flex-col p-6 sm:p-8 transition-colors duration-300 ${
+        active || tier.recommended ? "border-tedx-red/40" : ""
       }`}
     >
       {tier.recommended && (
@@ -47,7 +43,7 @@ function TierCard({ tier, active, onSelect }) {
 
       <h3 className="heading-md text-white">{tier.name}</h3>
       <p className="mt-4 flex items-baseline gap-2">
-        <span className="text-white text-5xl font-extrabold tracking-[-0.03em]">{tier.price}</span>
+        <span className="text-white text-5xl sm:text-[52px] font-extrabold tracking-[-0.02em] leading-none">{tier.price}</span>
         <span className="text-white/45 text-sm font-medium">/ person</span>
       </p>
 
@@ -270,8 +266,20 @@ function TicketFlow({ tier, onCancel }) {
   );
 }
 
-// Live countdown to the early-bird deadline. Renders nothing when no deadline
-// is set in siteData.js, or once the deadline has passed.
+// Live countdown to the early-bird deadline, styled as the glass banner with
+// four ring timers. Renders nothing when no deadline is set, or after it passes.
+function formatDeadline(iso) {
+  return new Date(iso).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
 function EarlyBirdTimer() {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -282,50 +290,85 @@ function EarlyBirdTimer() {
   const end = earlyBirdEndsAt ? new Date(earlyBirdEndsAt).getTime() : NaN;
   if (Number.isNaN(end) || end <= now) return null;
 
+  const early = ticketTiers.find((t) => t.id === "early-bird");
+  const normal = ticketTiers.find((t) => t.id === "normal");
+  const priceNum = (p) => Number((p || "").replace(/[^\d]/g, ""));
+  const saving = priceNum(normal?.price) - priceNum(early?.price);
+
   const total = Math.floor((end - now) / 1000);
-  const parts = [
-    ["Days", Math.floor(total / 86400)],
-    ["Hours", Math.floor((total % 86400) / 3600)],
-    ["Minutes", Math.floor((total % 3600) / 60)],
-    ["Seconds", total % 60],
+  const units = [
+    ["Days", Math.floor(total / 86400), 7],
+    ["Hours", Math.floor((total % 86400) / 3600), 24],
+    ["Minutes", Math.floor((total % 3600) / 60), 60],
+    ["Seconds", total % 60, 60],
   ];
+  const finalDay = end - now < 86400000;
+  const ringLen = 2 * Math.PI * 37;
 
   return (
     <Reveal className="mb-10">
-      <div className="relative overflow-hidden rounded-2xl border border-tedx-red/30 bg-tedx-black p-5 sm:p-7">
-        <div
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-tedx-red/20 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-          <div>
-            <p className="inline-flex items-center gap-2 text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em]">
+      <div className="card-glass relative overflow-hidden p-6 sm:p-7">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-tedx-red/20 blur-3xl" />
+        <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div className="flex flex-col gap-3 min-w-0">
+            <p className="inline-flex items-center gap-2.5 text-tedx-red text-[11px] font-bold uppercase tracking-[0.14em]">
               <span className="relative flex w-2 h-2" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full bg-tedx-red animate-ping opacity-75" />
                 <span className="relative w-2 h-2 rounded-full bg-tedx-red" />
               </span>
-              Early bird ends in
+              {finalDay ? "Final day · early bird ends in" : "Early bird ends in"}
             </p>
-            <p className="font-display text-white/60 text-sm mt-1">Lock in ₹600 before the price goes up.</p>
+            <p className="font-display text-white text-xl sm:text-2xl font-bold leading-snug">
+              Lock in {early?.price} before the price goes up.
+            </p>
+            <p className="text-white/55 text-sm">
+              Ends {formatDeadline(earlyBirdEndsAt)} (IST){normal ? ` · then ${normal.price}` : ""}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 mt-1">
+              {saving > 0 && (
+                <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tedx-red/15 border border-tedx-red/35 text-red-100">
+                  Save ₹{saving}
+                </span>
+              )}
+              <a
+                href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+                  `${eventInfo.name} early bird ends`
+                )}&dates=20261207T170000Z/20261207T180000Z&details=${encodeURIComponent(
+                  `Early bird tickets end ${formatDeadline(earlyBirdEndsAt)} IST.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-glass inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 text-white hover:border-white/25 transition-colors"
+              >
+                Remind me
+              </a>
+            </div>
           </div>
 
-          <div className="flex items-start gap-1.5 sm:gap-3" role="timer" aria-live="off">
-            {parts.map(([label, value], i) => (
-              <div key={label} className="flex items-start gap-1.5 sm:gap-3">
-                <div className="flex flex-col items-center">
-                  <div className="relative w-12 h-14 sm:w-16 sm:h-20 rounded-xl bg-tedx-charcoal border border-white/10 flex items-center justify-center overflow-hidden shadow-lg shadow-tedx-red/10">
-                    <div className="absolute inset-x-0 top-1/2 h-px bg-black/60" aria-hidden="true" />
-                    <span className="font-brand text-white text-2xl sm:text-3xl font-extrabold tabular-nums">
-                      {String(value).padStart(2, "0")}
-                    </span>
+          <div className="flex items-start gap-1.5 sm:gap-5 shrink-0" role="timer" aria-live="off">
+            {units.map(([label, value, max]) => (
+              <div key={label} className="flex flex-col items-center gap-2">
+                <div className="relative w-14 h-14 sm:w-[84px] sm:h-[84px] rounded-full bg-black/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                  <svg aria-hidden="true" viewBox="0 0 84 84" className="absolute inset-0 w-full h-full -rotate-90">
+                    <circle cx="42" cy="42" r="37" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2.5" />
+                    <circle
+                      cx="42"
+                      cy="42"
+                      r="37"
+                      fill="none"
+                      stroke="#EB0028"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray={ringLen}
+                      strokeDashoffset={ringLen * (1 - Math.min(value, max) / max)}
+                      style={{ transition: "stroke-dashoffset 0.6s ease", filter: "drop-shadow(0 0 4px rgba(235,0,40,0.7))" }}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex items-center justify-center font-brand text-white text-lg sm:text-[28px] font-extrabold tabular-nums">
+                    {String(value).padStart(2, "0")}
                   </div>
-                  <span className="text-white/50 text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.15em] mt-2">{label}</span>
                 </div>
-                {i < parts.length - 1 && (
-                  <span className="text-tedx-red font-brand text-2xl sm:text-3xl font-extrabold leading-none mt-4 sm:mt-5" aria-hidden="true">
-                    :
-                  </span>
-                )}
+                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/50">{label}</span>
               </div>
             ))}
           </div>
