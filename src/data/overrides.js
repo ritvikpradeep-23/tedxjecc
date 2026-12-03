@@ -470,7 +470,6 @@ export const siteOverrides = {
     {
       "name": "Nikhil Isaac",
       "photo": "/speakers/nikhil-isaac.jpg",
-      "instagram": "https://www.instagram.com/nikhil.isaac/",
       "bio": "Finance",
       "talkTitle": "",
       "talkDescription": "",
