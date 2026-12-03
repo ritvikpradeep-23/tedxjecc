@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { leadership, tier2Teams, tier3Teams } from "../data/siteData";
 import SectionHeading from "./SectionHeading";
 import Section from "./Section";
 import Reveal from "./Reveal";
+import ProfileModal from "./ProfileModal";
 
 function Avatar({ photo, name, size = "w-12 h-12" }) {
   return photo ? (
@@ -24,6 +26,35 @@ function Name({ name, className = "" }) {
   );
 }
 
+// A team member row that opens their profile (photo, role, description)
+// in the shared ProfileModal when clicked.
+function PersonButton({ person, roleLabel, className = "", children }) {
+  const [open, setOpen] = useState(false);
+  const bio = person.bio || person.longBio || "Profile details to be announced.";
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`w-full text-left cursor-pointer transition-colors duration-200 hover:border-tedx-red/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tedx-red ${className}`}
+      >
+        {children}
+      </button>
+      <ProfileModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        data={{
+          name: person.name,
+          photo: person.photo,
+          roleLabel,
+          bio,
+        }}
+      />
+    </>
+  );
+}
+
 // Leadership: one row of seats, each with its own role label.
 function LeadershipCard() {
   return (
@@ -31,13 +62,18 @@ function LeadershipCard() {
       <p className="text-tedx-red text-[11px] font-bold uppercase tracking-[0.2em] mb-5">Leadership</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {leadership.members.map((person, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
+          <PersonButton
+            key={i}
+            person={person}
+            roleLabel={person.role}
+            className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4"
+          >
             <Avatar photo={person.photo} name={person.name} />
             <div className="min-w-0">
               <Name name={person.name} className="block text-sm truncate" />
               <span className="block text-white/50 text-[11px] uppercase tracking-wide mt-0.5">{person.role}</span>
             </div>
-          </div>
+          </PersonButton>
         ))}
       </div>
     </Reveal>
@@ -54,23 +90,34 @@ function TeamTree({ team }) {
 
       <div className="flex flex-col gap-2">
         {[team.head, ...(team.coHeads || [])].map((head, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
+          <PersonButton
+            key={i}
+            person={head}
+            roleLabel={`Head · ${team.name}`}
+            className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4"
+          >
             <Avatar photo={head.photo} name={head.name} />
             <div className="min-w-0">
               <Name name={head.name} className="block text-sm truncate" />
               <span className="block text-tedx-red text-[11px] font-bold uppercase tracking-wide mt-0.5">Head</span>
             </div>
-          </div>
+          </PersonButton>
         ))}
       </div>
 
       {team.members.length > 0 && (
         <div className="ml-5 mt-3 pl-5 border-l border-white/15 flex flex-col gap-2.5">
           {team.members.map((member, i) => (
-            <div key={i} className="relative flex items-center gap-3 rounded-lg p-2">
+            <div key={i} className="relative">
               <span className="absolute -left-5 top-1/2 w-5 h-px bg-white/15" aria-hidden="true" />
-              <Avatar photo={member.photo} name={member.name} size="w-9 h-9" />
-              <Name name={member.name} className="text-sm truncate" />
+              <PersonButton
+                person={member}
+                roleLabel={`Member · ${team.name}`}
+                className="flex items-center gap-3 rounded-lg p-2 border border-transparent"
+              >
+                <Avatar photo={member.photo} name={member.name} size="w-9 h-9" />
+                <Name name={member.name} className="text-sm truncate" />
+              </PersonButton>
             </div>
           ))}
         </div>
