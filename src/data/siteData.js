@@ -174,14 +174,14 @@ const baseTiers = [
     name: "Early Bird",
     price: "₹600",
     recommended: true,
-    perks: ["Full-day entry", "Refreshments included", "Participation certificate"],
+    perks: ["Full-day entry", "All talk sessions", "Early-bird price locked in"],
   },
   {
     id: "normal",
     name: "Normal Entry",
     price: "₹800",
     recommended: false,
-    perks: ["Full-day entry", "Refreshments included", "Participation certificate", "Reserved seating"],
+    perks: ["Full-day entry", "All talk sessions", "Access to every speaker"],
   },
 ];
 
