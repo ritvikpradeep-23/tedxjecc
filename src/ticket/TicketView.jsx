@@ -20,7 +20,7 @@ function TicketStub({ ticket }) {
   return (
     <div className="w-full max-w-sm mx-auto">
       <div className="text-center mb-6">
-        <Logo className="text-2xl" />
+        <Logo className="h-14 w-auto" />
         <p className="text-white/60 text-sm mt-1">{event.themeName}</p>
       </div>
 
@@ -68,7 +68,7 @@ function TicketStub({ ticket }) {
 function StatusMessage({ title, body }) {
   return (
     <div className="w-full max-w-sm mx-auto text-center">
-      <Logo className="text-2xl" />
+      <Logo className="h-14 w-auto" />
       <div className="mt-8 rounded-2xl bg-tedx-charcoal border border-white/10 p-8">
         <h1 className="text-white text-lg font-bold">{title}</h1>
         <p className="text-white/60 text-sm mt-2">{body}</p>
