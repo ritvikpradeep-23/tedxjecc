@@ -89,7 +89,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="md:hidden max-w-7xl mx-auto pb-6 pt-2 flex flex-col">
+        <div className="md:hidden absolute top-full inset-x-0 h-[calc(100dvh-4rem)] overflow-y-auto bg-tedx-black px-6 pb-10 pt-4 flex flex-col">
           {navLinks.map((link) => (
             <a
               key={link.href}

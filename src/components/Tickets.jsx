@@ -40,7 +40,7 @@ function TierCard({ tier, active, onSelect }) {
       }`}
     >
       {tier.recommended && (
-        <span className="absolute -top-3 left-6 rounded bg-tedx-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white">
+        <span className="absolute -top-3 left-6 rounded bg-tedx-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-white">
           Most popular
         </span>
       )}
@@ -309,17 +309,17 @@ function EarlyBirdTimer() {
             <p className="font-display text-white/60 text-sm mt-1">Lock in ₹600 before the price goes up.</p>
           </div>
 
-          <div className="flex items-start gap-2 sm:gap-3" role="timer" aria-live="off">
+          <div className="flex items-start gap-1.5 sm:gap-3" role="timer" aria-live="off">
             {parts.map(([label, value], i) => (
-              <div key={label} className="flex items-start gap-2 sm:gap-3">
+              <div key={label} className="flex items-start gap-1.5 sm:gap-3">
                 <div className="flex flex-col items-center">
-                  <div className="relative w-14 h-16 sm:w-16 sm:h-20 rounded-xl bg-tedx-charcoal border border-white/10 flex items-center justify-center overflow-hidden shadow-lg shadow-tedx-red/10">
+                  <div className="relative w-12 h-14 sm:w-16 sm:h-20 rounded-xl bg-tedx-charcoal border border-white/10 flex items-center justify-center overflow-hidden shadow-lg shadow-tedx-red/10">
                     <div className="absolute inset-x-0 top-1/2 h-px bg-black/60" aria-hidden="true" />
                     <span className="font-brand text-white text-2xl sm:text-3xl font-extrabold tabular-nums">
                       {String(value).padStart(2, "0")}
                     </span>
                   </div>
-                  <span className="text-white/50 text-[10px] font-bold uppercase tracking-[0.15em] mt-2">{label}</span>
+                  <span className="text-white/50 text-[11px] font-bold uppercase tracking-[0.05em] sm:tracking-[0.15em] mt-2">{label}</span>
                 </div>
                 {i < parts.length - 1 && (
                   <span className="text-tedx-red font-brand text-2xl sm:text-3xl font-extrabold leading-none mt-4 sm:mt-5" aria-hidden="true">

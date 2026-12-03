@@ -18,7 +18,7 @@ export default function Footer() {
             <ul className="mt-4 flex flex-col gap-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-white/75 text-sm font-medium hover:text-tedx-red transition-colors">
+                  <a href={link.href} className="inline-flex items-center min-h-[44px] text-white/75 text-sm font-medium hover:text-tedx-red transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -30,7 +30,7 @@ export default function Footer() {
             <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/40">Contact</h2>
             <a
               href={`mailto:${eventInfo.contactEmail}`}
-              className="inline-block mt-4 text-white text-sm font-semibold hover:text-tedx-red transition-colors"
+              className="inline-flex items-center min-h-[44px] mt-2 text-white text-sm font-semibold hover:text-tedx-red transition-colors break-all"
             >
               {eventInfo.contactEmail}
             </a>
@@ -41,7 +41,7 @@ export default function Footer() {
                     href={social.href}
                     target={social.href.startsWith("http") ? "_blank" : undefined}
                     rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-block rounded-md border border-white/15 px-3 py-1.5 text-white/70 text-xs font-semibold hover:border-tedx-red hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-[44px] rounded-md border border-white/15 px-4 text-white/70 text-xs font-semibold hover:border-tedx-red hover:text-white transition-colors"
                   >
                     {social.label}
                   </a>
@@ -59,7 +59,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
           >
-            Learn more about TEDx →
+            <span className="inline-flex items-center min-h-[44px]">Learn more about TEDx →</span>
           </a>
         </div>
       </div>
