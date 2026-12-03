@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AdminLogin from "./AdminLogin";
 import ApplicationsTable from "./ApplicationsTable";
 import PendingTicketsTable from "./PendingTicketsTable";
+import RegistrationsPanel from "./RegistrationsPanel";
 import OrdersTable from "./OrdersTable";
 import SiteSettingsForm from "./SiteSettingsForm";
 import { ticketTiers } from "../data/siteData";
@@ -277,6 +278,8 @@ export default function AdminApp() {
         )}
 
         <SiteSettingsForm />
+
+        <RegistrationsPanel orders={orders} onReview={handleReviewOrder} />
 
         <PendingTicketsTable orders={pendingOrders} onReview={handleReviewOrder} />
 

@@ -1,0 +1,172 @@
+import { useMemo, useState } from "react";
+
+const EARLY_BIRD_CAP = 30;
+
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "pending", label: "Pending" },
+  { id: "approved", label: "Approved" },
+  { id: "rejected", label: "Rejected" },
+];
+
+const STATUS_STYLES = {
+  pending: "bg-white/10 text-white/70",
+  approved: "bg-tedx-red/15 text-tedx-red",
+  rejected: "bg-white/5 text-white/30",
+};
+
+function Pill({ active, onClick, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+        active ? "bg-tedx-red border-tedx-red text-white" : "border-white/15 text-white/70 hover:text-white"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function RegistrationsPanel({ orders, onReview }) {
+  const [status, setStatus] = useState("all");
+  const [tier, setTier] = useState("all");
+  const [query, setQuery] = useState("");
+  const [busyId, setBusyId] = useState(null);
+
+  const real = useMemo(() => orders.filter((o) => !o.is_test), [orders]);
+  const tiers = useMemo(() => [...new Set(real.map((o) => o.tier))], [real]);
+
+  const early = real.filter((o) => o.tier === "Early Bird" && o.status !== "rejected");
+  const earlyApproved = real.filter((o) => o.tier === "Early Bird" && o.status === "approved").length;
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return real
+      .filter((o) => status === "all" || (o.status || "pending") === status)
+      .filter((o) => tier === "all" || o.tier === tier)
+      .filter((o) => !q || `${o.buyer_name} ${o.email} ${o.transaction_ref || ""}`.toLowerCase().includes(q))
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  }, [real, status, tier, query]);
+
+  const act = async (id, next) => {
+    setBusyId(id);
+    try {
+      await onReview(id, next);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  return (
+    <section className="mb-16">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div>
+          <h2 className="text-white text-lg font-bold">Registrations ({real.length})</h2>
+          <p className="text-white/50 text-xs mt-1">
+            Early Bird seats approved: <strong className="text-white">{earlyApproved} of {EARLY_BIRD_CAP}</strong> ·
+            submitted: <strong className="text-white">{early.length}</strong>
+          </p>
+        </div>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search name, email or ref"
+          className="bg-tedx-black border border-white/15 text-white placeholder-white/30 text-sm rounded-lg px-3 py-2 w-full sm:w-72"
+        />
+      </div>
+
+      <div className="flex flex-wrap gap-2 mb-3">
+        {FILTERS.map((f) => (
+          <Pill key={f.id} active={status === f.id} onClick={() => setStatus(f.id)}>
+            {f.label}
+          </Pill>
+        ))}
+        <span className="w-px bg-white/10 mx-1" aria-hidden="true" />
+        <Pill active={tier === "all"} onClick={() => setTier("all")}>
+          All tiers
+        </Pill>
+        {tiers.map((t) => (
+          <Pill key={t} active={tier === t} onClick={() => setTier(t)}>
+            {t}
+          </Pill>
+        ))}
+      </div>
+
+      <div className="overflow-x-auto border border-white/10 rounded-lg">
+        <table className="w-full text-sm text-left">
+          <thead className="bg-tedx-charcoal text-white/60 uppercase text-xs">
+            <tr>
+              <th className="px-4 py-3 whitespace-nowrap">Buyer</th>
+              <th className="px-4 py-3 whitespace-nowrap">Tier</th>
+              <th className="px-4 py-3 whitespace-nowrap">Status</th>
+              <th className="px-4 py-3 whitespace-nowrap">Ref</th>
+              <th className="px-4 py-3 whitespace-nowrap">Payment</th>
+              <th className="px-4 py-3 whitespace-nowrap">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-white/10 bg-tedx-black">
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-4 py-6 text-center text-white/40">No registrations match these filters.</td>
+              </tr>
+            )}
+            {rows.map((o) => {
+              const current = o.status || "pending";
+              const busy = busyId === o.id;
+              return (
+                <tr key={o.id}>
+                  <td className="px-4 py-3">
+                    <div className="text-white font-semibold">{o.buyer_name}</div>
+                    <div className="text-white/50 text-xs">{o.email}</div>
+                  </td>
+                  <td className="px-4 py-3 text-white/80">
+                    {o.tier} <span className="text-white/40 text-xs">· {o.price}</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${STATUS_STYLES[current] || STATUS_STYLES.pending}`}>
+                      {current}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-white/60 text-xs">{o.transaction_ref || "—"}</td>
+                  <td className="px-4 py-3 text-xs">
+                    {o.payment_screenshot_url ? (
+                      <a href={o.payment_screenshot_url} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4">
+                        View screenshot
+                      </a>
+                    ) : (
+                      <span className="text-white/30">None</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={busy || current === "approved"}
+                        onClick={() => act(o.id, "approved")}
+                        className="text-xs font-semibold text-white bg-tedx-red rounded-lg px-3 py-1.5 disabled:opacity-30 cursor-pointer"
+                      >
+                        Approve
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy || current === "rejected"}
+                        onClick={() => act(o.id, "rejected")}
+                        className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 disabled:opacity-30 cursor-pointer"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
