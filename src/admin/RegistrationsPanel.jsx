@@ -36,7 +36,8 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
   const [query, setQuery] = useState("");
   const [busyId, setBusyId] = useState(null);
 
-  const real = useMemo(() => orders.filter((o) => !o.is_test), [orders]);
+  // Test orders take real seats on the public counter, so list them too (marked TEST).
+  const real = orders;
   const tiers = useMemo(() => [...new Set(real.map((o) => o.tier))], [real]);
 
   const early = real.filter((o) => o.tier === "Early Bird" && o.status !== "rejected");
@@ -143,7 +144,10 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
               return (
                 <tr key={o.id}>
                   <td className="px-4 py-3">
-                    <div className="text-white font-semibold">{o.buyer_name}</div>
+                    <div className="text-white font-semibold">
+                      {o.buyer_name}
+                      {Boolean(o.is_test) && <span className="ml-2 text-[10px] font-bold text-amber-300 border border-amber-300/40 rounded px-1.5 py-0.5">TEST</span>}
+                    </div>
                     <div className="text-white/50 text-xs">{o.email}</div>
                   </td>
                   <td className="px-4 py-3 text-white/80">

@@ -47,7 +47,10 @@ export default function PendingTicketsTable({ orders, onReview }) {
           <tbody className="divide-y divide-white/10">
             {orders.map((o) => (
               <tr key={o.id} className="text-white/80 align-middle">
-                <td className="px-4 py-3 whitespace-nowrap">{o.buyer_name}</td>
+                <td className="px-4 py-3 whitespace-nowrap">
+                  {o.buyer_name}
+                  {Boolean(o.is_test) && <span className="ml-2 text-[10px] font-bold text-amber-300 border border-amber-300/40 rounded px-1.5 py-0.5">TEST</span>}
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap">{o.email}</td>
                 <td className="px-4 py-3 whitespace-nowrap">{o.tier}</td>
                 <td className="px-4 py-3 whitespace-nowrap">{o.price}</td>
