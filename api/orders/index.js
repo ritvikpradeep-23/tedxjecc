@@ -47,7 +47,7 @@ export default async function handler(req, res) {
       // Early Bird is capped; rejected orders free their seat again.
       if (knownTier.id === "early-bird") {
         const count = await db.execute({
-          sql: "SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = ? AND status != rejected",
+          sql: "SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = ? AND status != 'rejected'",
           args: [knownTier.name],
         });
         if (Number(count.rows[0]?.n || 0) >= EARLY_BIRD_CAP) {
