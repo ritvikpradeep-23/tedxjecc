@@ -291,7 +291,7 @@ export default function SiteSettingsForm() {
 
       <SpeakerEditor speakers={speakers} onChange={setSpeakers} />
 
-      <div className="mt-5 flex flex-wrap items-center gap-4">
+      <div className="sticky bottom-0 z-20 -mx-5 -mb-5 mt-6 px-5 py-4 bg-tedx-charcoal/95 backdrop-blur border-t border-white/10 flex flex-wrap items-center gap-4">
         <button
           type="button"
           onClick={handleSave}

@@ -106,13 +106,15 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, totalRe
               <th className="px-4 py-3 whitespace-nowrap">Status</th>
               <th className="px-4 py-3 whitespace-nowrap">Ref</th>
               <th className="px-4 py-3 whitespace-nowrap">Payment</th>
+              <th className="px-4 py-3 whitespace-nowrap">Ticket</th>
+              <th className="px-4 py-3 whitespace-nowrap">Checked in</th>
               <th className="px-4 py-3 whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10 bg-tedx-black">
             {rows.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-6 text-center text-white/40">No registrations match these filters.</td>
+                <td colSpan={8} className="px-4 py-6 text-center text-white/40">No registrations match these filters.</td>
               </tr>
             )}
             {rows.map((o) => {
@@ -141,6 +143,18 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, totalRe
                     ) : (
                       <span className="text-white/30">None</span>
                     )}
+                  </td>
+                  <td className="px-4 py-3 text-xs whitespace-nowrap">
+                    {o.uuid ? (
+                      <a href={"/ticket/" + o.uuid} target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4">
+                        Open ticket
+                      </a>
+                    ) : (
+                      <span className="text-white/30">Not issued</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-xs whitespace-nowrap">
+                    {o.checked_in_at ? <span className="text-tedx-red font-semibold">Yes</span> : <span className="text-white/40">No</span>}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2 items-center">
