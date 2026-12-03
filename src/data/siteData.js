@@ -215,7 +215,7 @@ const rawLeadership = {
     },
     {
       name: "Melvin Raj",
-      photo: "",
+      photo: "/team/faculty-melvin.jpg",
       role: "Faculty Advisor",
       description:
         "The formal link to the institution — signs off on venue bookings and funding, and is the name attached whenever a decision needs faculty authority behind it.",
@@ -228,7 +228,7 @@ const rawLeadership = {
     {
       // Second faculty advisor.
       name: "Anto Zacharia",
-      photo: "",
+      photo: "/team/faculty-anto.jpg",
       role: "Faculty Advisor",
       description:
         "The formal link to the institution — signs off on venue bookings and funding, and is the name attached whenever a decision needs faculty authority behind it.",
