@@ -298,8 +298,8 @@ const rawTier2Teams = [
     memberDescription:
       "Helps move, set up and pack down equipment and supplies, or works an assigned volunteer station on event day, and does whatever the shift needs in the moment.",
     head: { name: "Akash Aravind", photo: "", ...anonContact },
+    coHeads: [{ name: "Muhammed Alsabith Abu", photo: "", ...anonContact }],
     members: [
-      { name: "Muhammed Alsabith Abu", photo: "", bio: ANON_BIO, ...anonContact },
       { name: "Aravind K", photo: "", bio: ANON_BIO, ...anonContact },
       { name: "Sreenandana M N", photo: "", bio: ANON_BIO, ...anonContact },
       { name: "Veenus C J", photo: "", bio: ANON_BIO, ...anonContact },

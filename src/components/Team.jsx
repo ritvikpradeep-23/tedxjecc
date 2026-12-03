@@ -52,12 +52,16 @@ function TeamTree({ team }) {
       <h4 className="heading-md text-white">{team.name}</h4>
       <div className="h-0.5 w-8 bg-tedx-red mt-3 mb-5" />
 
-      <div className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
-        <Avatar photo={team.head.photo} name={team.head.name} />
-        <div className="min-w-0">
-          <Name name={team.head.name} className="block text-sm truncate" />
-          <span className="block text-tedx-red text-[11px] font-bold uppercase tracking-wide mt-0.5">Head</span>
-        </div>
+      <div className="flex flex-col gap-2">
+        {[team.head, ...(team.coHeads || [])].map((head, i) => (
+          <div key={i} className="flex items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4">
+            <Avatar photo={head.photo} name={head.name} />
+            <div className="min-w-0">
+              <Name name={head.name} className="block text-sm truncate" />
+              <span className="block text-tedx-red text-[11px] font-bold uppercase tracking-wide mt-0.5">Head</span>
+            </div>
+          </div>
+        ))}
       </div>
 
       {team.members.length > 0 && (
