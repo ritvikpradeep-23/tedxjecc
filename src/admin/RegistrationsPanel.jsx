@@ -30,7 +30,7 @@ function Pill({ active, onClick, children }) {
   );
 }
 
-export default function RegistrationsPanel({ orders, onReview }) {
+export default function RegistrationsPanel({ orders, onReview, onDelete, totalRevenue }) {
   const [status, setStatus] = useState("all");
   const [tier, setTier] = useState("all");
   const [query, setQuery] = useState("");
@@ -67,7 +67,8 @@ export default function RegistrationsPanel({ orders, onReview }) {
           <h2 className="text-white text-lg font-bold">Registrations ({real.length})</h2>
           <p className="text-white/50 text-xs mt-1">
             Early Bird seats approved: <strong className="text-white">{earlyApproved} of {EARLY_BIRD_CAP}</strong> ·
-            submitted: <strong className="text-white">{early.length}</strong>
+            submitted: <strong className="text-white">{early.length}</strong> · revenue:{" "}
+            <strong className="text-tedx-red">₹{totalRevenue}</strong>
           </p>
         </div>
         <input
@@ -142,7 +143,7 @@ export default function RegistrationsPanel({ orders, onReview }) {
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 items-center">
                       <button
                         type="button"
                         disabled={busy || current === "approved"}
@@ -158,6 +159,16 @@ export default function RegistrationsPanel({ orders, onReview }) {
                         className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 disabled:opacity-30 cursor-pointer"
                       >
                         Reject
+                      </button>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => {
+                          if (window.confirm("Delete this registration? This cannot be undone.")) onDelete(o.id);
+                        }}
+                        className="text-xs font-semibold text-red-400 hover:text-red-300 cursor-pointer disabled:opacity-30"
+                      >
+                        Delete
                       </button>
                     </div>
                   </td>

@@ -3,7 +3,6 @@ import AdminLogin from "./AdminLogin";
 import ApplicationsTable from "./ApplicationsTable";
 import PendingTicketsTable from "./PendingTicketsTable";
 import RegistrationsPanel from "./RegistrationsPanel";
-import OrdersTable from "./OrdersTable";
 import SiteSettingsForm from "./SiteSettingsForm";
 import { ticketTiers } from "../data/siteData";
 
@@ -279,7 +278,7 @@ export default function AdminApp() {
 
         <SiteSettingsForm />
 
-        <RegistrationsPanel orders={orders} onReview={handleReviewOrder} />
+        <RegistrationsPanel orders={orders} onReview={handleReviewOrder} onDelete={handleDeleteOrder} totalRevenue={totalRevenue} />
 
         <PendingTicketsTable orders={pendingOrders} onReview={handleReviewOrder} />
 
@@ -287,12 +286,6 @@ export default function AdminApp() {
           applications={applications}
           onToggleShortlist={handleToggleShortlist}
           onDelete={handleDeleteApplication}
-        />
-        <OrdersTable
-          orders={orders}
-          totalRevenue={totalRevenue}
-          onDelete={handleDeleteOrder}
-          onResendEmail={(id) => handleReviewOrder(id, "approved")}
         />
       </div>
     </div>
