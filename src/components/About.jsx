@@ -15,8 +15,8 @@ function InfoCard({ label, title, children }) {
 export default function About() {
   return (
     <Section id="theme" tone="charcoal" container="wide">
-      <div className="flex flex-col gap-14">
-        <Reveal className="max-w-3xl">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+        <Reveal className="lg:col-span-7">
           <span className="caption-label">This Year's Theme</span>
           <h2 className="heading-xl text-white mt-5">{eventTheme.name}</h2>
           <p className="body-text mt-6">{eventTheme.description}</p>
@@ -36,7 +36,7 @@ export default function About() {
           </ul>
         </Reveal>
 
-        <Reveal delay={120} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <Reveal delay={120} className="lg:col-span-5 flex flex-col gap-5">
           <InfoCard label="About TEDx" title="x = independently organized event">
             <p>
               In the spirit of ideas worth spreading,{" "}

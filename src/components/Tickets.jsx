@@ -186,14 +186,14 @@ function TicketFlow({ tier, onCancel }) {
             value={buyer.name}
             onChange={(e) => setBuyer((b) => ({ ...b, name: e.target.value }))}
             placeholder="Your full name"
-            className="w-full rounded-lg bg-tedx-black border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
+            className="w-full rounded-lg bg-black/50 border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
           />
           <input
             type="email"
             value={buyer.email}
             onChange={(e) => setBuyer((b) => ({ ...b, email: e.target.value }))}
             placeholder="you@example.com"
-            className="w-full rounded-lg bg-tedx-black border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
+            className="w-full rounded-lg bg-black/50 border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
           />
           {fieldError && (
             <p className="text-red-400 text-xs" role="alert">
@@ -417,7 +417,7 @@ export default function Tickets() {
 
       {activeTier && (
         <Reveal className="mt-10">
-          <div className="rounded-xl border border-white/10 bg-tedx-black p-6 sm:p-8">
+          <div className="card-glass p-6 sm:p-8">
             <div className="mb-6">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">Registering</span>
               <p className="text-white font-bold text-lg mt-1">

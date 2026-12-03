@@ -3,6 +3,9 @@ import { eventInfo, eventTheme } from "../data/siteData";
 import Button from "./Button";
 import Reveal from "./Reveal";
 import Logo from "./Logo";
+import { ExpandingCirclesPattern } from "./BackgroundPatterns";
+
+const themes = ["Technology", "Social Impact", "Science", "Art", "Personal Growth"];
 
 const details = [
   { label: "Date", value: "Wed, 16 Dec 2026" },
@@ -54,6 +57,9 @@ function TiltStack() {
 export default function Hero() {
   return (
     <section id="hero" className="relative overflow-hidden bg-tedx-black">
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[60%] lg:translate-x-[18%]" aria-hidden="true">
+        <ExpandingCirclesPattern className="text-white/[0.07]" />
+      </div>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-32 sm:pt-36 pb-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
         <div className="flex flex-col gap-7 relative z-10">
           <Reveal>
@@ -102,6 +108,16 @@ export default function Hero() {
         <Reveal delay={200} className="w-full">
           <TiltStack />
         </Reveal>
+      </div>
+      <div className="relative border-y border-white/10 bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-4 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white/50 uppercase">
+          {themes.map((t, i) => (
+            <span key={t} className="flex items-center gap-5">
+              {i > 0 && <span className="text-tedx-red" aria-hidden="true">×</span>}
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
