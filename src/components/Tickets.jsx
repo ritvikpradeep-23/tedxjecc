@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { eventInfo, ticketTiers, earlyBirdEndsAt } from "../data/siteData";
 import Button from "./Button";
@@ -381,6 +381,16 @@ function EarlyBirdTimer() {
 export default function Tickets() {
   const [activeTierId, setActiveTierId] = useState(null);
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
+  const registerRef = useRef(null);
+
+  // Bring the registration form into view whenever a tier is picked.
+  useEffect(() => {
+    if (!activeTierId) return;
+    const el = registerRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [activeTierId]);
 
   return (
     <Section id="tickets" tone="charcoal" container="wide">
@@ -416,8 +426,8 @@ export default function Tickets() {
       </Reveal>
 
       {activeTier && (
-        <Reveal className="mt-10">
-          <div className="card-glass p-6 sm:p-8">
+        <Reveal className="mt-10 scroll-mt-28">
+          <div ref={registerRef} className="card-glass p-6 sm:p-8 scroll-mt-28">
             <div className="mb-6">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">Registering</span>
               <p className="text-white font-bold text-lg mt-1">
