@@ -60,7 +60,7 @@ export default function PendingTicketsTable({ orders, onReview }) {
                     <button
                       type="button"
                       onClick={() => onReview(o.id, "approved")}
-                      className="text-tedx-red hover:text-tedx-red-dark text-xs font-semibold uppercase tracking-wide cursor-pointer"
+                      className="bg-tedx-red hover:opacity-90 text-white text-xs font-semibold uppercase tracking-wide rounded-lg px-3 py-1.5 cursor-pointer"
                     >
                       Approve
                     </button>
