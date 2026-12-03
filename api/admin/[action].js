@@ -5,12 +5,14 @@ import checkHandler from "../../lib/adminCheck.js";
 import loginHandler from "../../lib/adminLogin.js";
 import logoutHandler from "../../lib/adminLogout.js";
 import settingsHandler from "../../lib/adminSettings.js";
+import photosHandler from "../../lib/adminPhotos.js";
 
 const ROUTES = {
   check: checkHandler,
   login: loginHandler,
   logout: logoutHandler,
   settings: settingsHandler,
+  photos: photosHandler,
 };
 
 export default function handler(req, res) {

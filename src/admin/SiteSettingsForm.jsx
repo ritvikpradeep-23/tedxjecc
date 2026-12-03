@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PhotoInput from "./PhotoInput.jsx";
 import { ThemeEditor, SocialEditor, LeadershipEditor, TeamsEditor, NavEditor, PerksEditor, FooterEditor } from "./ContentEditors.jsx";
 
 const FIELDS = [
@@ -70,6 +71,9 @@ function SpeakerEditor({ speakers, onChange }) {
                 <button type="button" onClick={() => move(index, 1)} disabled={index === speakers.length - 1} className="text-xs text-white/70 border border-white/15 rounded px-2 py-1 disabled:opacity-30 cursor-pointer">↓</button>
                 <button type="button" onClick={() => remove(index)} className="text-xs text-red-300 border border-red-300/30 rounded px-2 py-1 cursor-pointer">Remove</button>
               </div>
+            </div>
+            <div className="mb-3">
+              <PhotoInput folder="speakers" name={speaker.name} onUploaded={(p) => update(index, "photo", p)} />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SPEAKER_INPUTS.map((f) => (

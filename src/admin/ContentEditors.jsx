@@ -1,3 +1,5 @@
+import PhotoInput from "./PhotoInput.jsx";
+
 const inputClass =
   "w-full bg-tedx-black border border-white/15 text-white placeholder-white/30 text-sm rounded-lg px-3 py-2";
 
@@ -57,7 +59,12 @@ function PersonFields({ person, onChange, showRole = false, showDescription = fa
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <Field label="Name" value={person.name} onChange={set("name")} />
-      <Field label="Photo path, e.g. /team/name.jpg (optional)" value={person.photo} onChange={set("photo")} />
+      <div className="sm:col-span-2">
+        <Field label="Photo path, e.g. /team/name.jpg (optional)" value={person.photo} onChange={set("photo")} />
+        <div className="mt-2">
+          <PhotoInput folder="team" name={person.name} onUploaded={set("photo")} />
+        </div>
+      </div>
       {showRole && <Field label="Role" value={person.role} onChange={set("role")} />}
       <Field label="Bio (leave empty for the generated line)" value={person.bio} onChange={set("bio")} className={showRole ? "" : ""} />
       {showDescription && <Field label="Description" value={person.description} onChange={set("description")} multiline className="sm:col-span-2" />}
