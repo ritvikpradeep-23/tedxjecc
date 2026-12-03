@@ -452,6 +452,7 @@ export const siteOverrides = {
     {
       "name": "Lenaa",
       "photo": "/speakers/lenaa.jpg",
+      "instagram": "https://www.instagram.com/lenaasmagazine/",
       "bio": "Film",
       "talkTitle": "",
       "talkDescription": "",
@@ -460,6 +461,7 @@ export const siteOverrides = {
     {
       "name": "Sini Raj",
       "photo": "/speakers/sini-raj.jpg",
+      "instagram": "https://www.instagram.com/dr.sinirajpulari/",
       "bio": "AI",
       "talkTitle": "",
       "talkDescription": "",
@@ -468,6 +470,7 @@ export const siteOverrides = {
     {
       "name": "Nikhil Isaac",
       "photo": "/speakers/nikhil-isaac.jpg",
+      "instagram": "https://www.instagram.com/nikhil.isaac/",
       "bio": "Finance",
       "talkTitle": "",
       "talkDescription": "",
@@ -476,6 +479,7 @@ export const siteOverrides = {
     {
       "name": "Bashid Basheer",
       "photo": "/speakers/bashid-basheer.jpg",
+      "instagram": "https://www.instagram.com/theactordoctor_official/",
       "bio": "Film",
       "talkTitle": "",
       "talkDescription": "",
@@ -484,6 +488,7 @@ export const siteOverrides = {
     {
       "name": "Vysakh",
       "photo": "/speakers/vysakh.jpg",
+      "instagram": "https://www.instagram.com/vysakh_sr_02/",
       "bio": "Sports",
       "talkTitle": "",
       "talkDescription": "",
@@ -492,6 +497,7 @@ export const siteOverrides = {
     {
       "name": "Akash Akhilesh",
       "photo": "/speakers/akash-akhilesh.jpg",
+      "instagram": "https://www.instagram.com/akashakhilesh_/",
       "bio": "Entrepreneur",
       "talkTitle": "",
       "talkDescription": "",
@@ -500,6 +506,7 @@ export const siteOverrides = {
     {
       "name": "Shibin R",
       "photo": "/speakers/shibin-r.jpg",
+      "instagram": "https://www.instagram.com/shibin._rr/",
       "bio": "Entrepreneur",
       "talkTitle": "",
       "talkDescription": "",
@@ -508,6 +515,7 @@ export const siteOverrides = {
     {
       "name": "Edwin Sajeev",
       "photo": "/speakers/edwin-sajeev.jpg",
+      "instagram": "https://www.instagram.com/edwin.sajeev/",
       "bio": "Fitness",
       "talkTitle": "",
       "talkDescription": "",
@@ -516,6 +524,7 @@ export const siteOverrides = {
     {
       "name": "Shabin Samsudheen",
       "photo": "/speakers/shabin-samsudheen.jpg",
+      "instagram": "https://www.instagram.com/shabin.shamsudeen/",
       "bio": "Travel",
       "talkTitle": "",
       "talkDescription": "",
@@ -524,6 +533,7 @@ export const siteOverrides = {
     {
       "name": "Preethi S",
       "photo": "/speakers/preethi-s.jpg",
+      "instagram": "https://www.instagram.com/devasena142/",
       "bio": "Animal Shelter Founder",
       "talkTitle": "",
       "talkDescription": "",

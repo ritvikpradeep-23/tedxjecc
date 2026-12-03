@@ -32,6 +32,7 @@ const SPEAKER_INPUTS = [
   { key: "name", label: "Name" },
   { key: "bio", label: "Role / tagline (shown in red)" },
   { key: "photo", label: "Photo path, e.g. /speakers/name.jpg" },
+  { key: "instagram", label: "Instagram link (optional), e.g. https://www.instagram.com/name/" },
   { key: "talkTitle", label: "Talk title (optional)" },
   { key: "talkDescription", label: "Talk description (optional)", multiline: true },
   { key: "longBio", label: "Full bio (optional)", multiline: true },

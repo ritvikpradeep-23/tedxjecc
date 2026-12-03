@@ -46,6 +46,7 @@ export default function SpeakerCard({ speaker, delay = 0 }) {
           roleLabel: speaker.bio,
           bio: speaker.longBio,
           linkedin: speaker.linkedin,
+          instagram: speaker.instagram,
           whatsapp: speaker.whatsapp,
           email: speaker.email,
           talkTitle: speaker.talkTitle,
