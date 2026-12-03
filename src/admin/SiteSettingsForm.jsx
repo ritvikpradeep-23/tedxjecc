@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ThemeEditor, SocialEditor, LeadershipEditor, TeamsEditor } from "./ContentEditors.jsx";
+import { ThemeEditor, SocialEditor, LeadershipEditor, TeamsEditor, NavEditor, PerksEditor, FooterEditor } from "./ContentEditors.jsx";
 
 const FIELDS = [
   { key: "date", label: "Event date", group: "eventInfo" },
@@ -100,9 +100,20 @@ function SpeakerEditor({ speakers, onChange }) {
   );
 }
 
+function Stat({ label, value }) {
+  return (
+    <div className="rounded-lg border border-white/10 p-3">
+      <dt className="text-white/50 text-xs">{label}</dt>
+      <dd className="text-white font-bold text-lg mt-1">{value}</dd>
+    </div>
+  );
+}
+
 export default function SiteSettingsForm() {
   const [form, setForm] = useState(null);
   const [deadline, setDeadline] = useState("");
+  const [countdownOn, setCountdownOn] = useState(true);
+  const [stats, setStats] = useState(null);
   const [prices, setPrices] = useState({ "early-bird": "", normal: "" });
   const [speakers, setSpeakers] = useState([]);
   const [theme, setTheme] = useState({ name: "", oneLiner: "", description: "", disciplines: [] });
@@ -110,6 +121,16 @@ export default function SiteSettingsForm() {
   const [socialLinks, setSocialLinks] = useState([]);
   const [leadership, setLeadership] = useState({ description: "", members: [] });
   const [teams, setTeams] = useState([]);
+  const [navLinks, setNavLinks] = useState([]);
+  const [perks, setPerks] = useState({ "early-bird": [], normal: [] });
+  const [footerLicence, setFooterLicence] = useState("");
+
+  const loadStats = () => {
+    fetch("/api/orders?stats=1", { credentials: "include" })
+      .then((r) => r.json())
+      .then((d) => setStats(d))
+      .catch(() => setNotice({ type: "error", text: "Could not load stats." }));
+  };
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null); // { type: 'error'|'success', text }
 
@@ -120,6 +141,7 @@ export default function SiteSettingsForm() {
         if (!settings) return;
         setForm(settings.eventInfo);
         setDeadline(toLocalInput(settings.earlyBirdEndsAt));
+        setCountdownOn(Boolean(settings.earlyBirdEndsAt));
         setPrices(settings.tierPrices);
         setSpeakers(settings.speakers || []);
         setTheme(settings.theme);
@@ -127,6 +149,9 @@ export default function SiteSettingsForm() {
         setSocialLinks(settings.socialLinks || []);
         setLeadership(settings.leadership);
         setTeams(settings.teams || []);
+        setNavLinks(settings.navLinks || []);
+        setPerks(settings.tierPerks || { "early-bird": [], normal: [] });
+        setFooterLicence(settings.footerLicence || "");
       })
       .catch(() => setNotice({ type: "error", text: "Could not load settings." }));
   }, []);
@@ -145,13 +170,16 @@ export default function SiteSettingsForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           eventInfo: { ...form, tagline },
-          earlyBirdEndsAt: fromLocalInput(deadline),
+          earlyBirdEndsAt: countdownOn ? fromLocalInput(deadline) : "",
           tierPrices: prices,
           speakers,
           theme,
           socialLinks,
           leadership,
           teams,
+          navLinks,
+          tierPerks: perks,
+          footerLicence,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -218,10 +246,42 @@ export default function SiteSettingsForm() {
         </label>
       </div>
 
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label className="flex items-center gap-3 text-white text-sm">
+          <input type="checkbox" checked={countdownOn} onChange={(e) => setCountdownOn(e.target.checked)} className="w-4 h-4" />
+          Show the early-bird countdown on the site
+        </label>
+      </div>
+
+      <section className="mt-8 border border-white/10 rounded-lg p-4 bg-tedx-black">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-white text-xs font-bold uppercase tracking-wide">Early Bird stats</h3>
+          <button type="button" onClick={loadStats} className="text-xs font-semibold text-white border border-white/20 rounded-lg px-3 py-1.5 cursor-pointer">
+            Refresh
+          </button>
+        </div>
+        {stats ? (
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+            <Stat label="Clicked Early Bird" value={stats.earlyBirdClicks} />
+            <Stat label="Clicked, did not register" value={Math.max(0, stats.earlyBirdClicks - stats.earlyBirdRegistered)} />
+            <Stat label="Registered" value={stats.earlyBirdRegistered} />
+            <Stat label="Approved" value={stats.earlyBirdApproved} />
+            <Stat label="Pending approval" value={stats.earlyBirdPending} />
+            <Stat label="Rejected" value={stats.earlyBirdRejected} />
+            <Stat label="Seats used" value={`${stats.earlyBirdApproved + stats.earlyBirdPending} of ${stats.earlyBirdCap}`} />
+          </dl>
+        ) : (
+          <p className="text-white/50 text-xs">Press Refresh to load the numbers.</p>
+        )}
+      </section>
+
       <ThemeEditor theme={theme} tagline={tagline} onThemeChange={setTheme} onTaglineChange={setTagline} />
       <SocialEditor links={socialLinks} onChange={setSocialLinks} />
       <LeadershipEditor leadership={leadership} onChange={setLeadership} />
       <TeamsEditor teams={teams} onChange={setTeams} />
+      <NavEditor links={navLinks} onChange={setNavLinks} />
+      <PerksEditor perks={perks} onChange={setPerks} />
+      <FooterEditor licence={footerLicence} onChange={setFooterLicence} />
 
       <SpeakerEditor speakers={speakers} onChange={setSpeakers} />
 

@@ -377,5 +377,36 @@ export const siteOverrides = {
       "talkDescription": "",
       "longBio": ""
     }
-  ]
+  ],
+  "navLinks": [
+    {
+      "label": "Theme",
+      "href": "#theme"
+    },
+    {
+      "label": "Speakers",
+      "href": "#speakers"
+    },
+    {
+      "label": "Tickets",
+      "href": "#tickets"
+    },
+    {
+      "label": "Team",
+      "href": "#team"
+    }
+  ],
+  "tierPerks": {
+    "early-bird": [
+      "Full-day entry",
+      "All talk sessions",
+      "Early-bird price locked in"
+    ],
+    "normal": [
+      "Full-day entry",
+      "All talk sessions",
+      "Access to every speaker"
+    ]
+  },
+  "footerLicence": "This independent TEDx event is operated under license from TED."
 };

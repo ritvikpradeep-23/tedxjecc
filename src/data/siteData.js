@@ -23,12 +23,7 @@ export const eventInfo = { ...baseEventInfo, ...siteOverrides.eventInfo };
 // Alternate placeholder names to consider: "Uncharted", "The Next Frontier", "Convergence".
 export const eventTheme = siteOverrides.theme;
 
-export const navLinks = [
-  { label: "Theme", href: "#theme" },
-  { label: "Speakers", href: "#speakers" },
-  { label: "Tickets", href: "#tickets" },
-  { label: "Team", href: "#team" },
-];
+export const navLinks = siteOverrides.navLinks;
 
 export const socialLinks = siteOverrides.socialLinks;
 
@@ -77,14 +72,14 @@ const baseTiers = [
     name: "Early Bird",
     price: "₹600",
     recommended: true,
-    perks: ["Full-day entry", "All talk sessions", "Early-bird price locked in"],
+    perks: siteOverrides.tierPerks["early-bird"],
   },
   {
     id: "normal",
     name: "Normal Entry",
     price: "₹800",
     recommended: false,
-    perks: ["Full-day entry", "All talk sessions", "Access to every speaker"],
+    perks: siteOverrides.tierPerks.normal,
   },
 ];
 

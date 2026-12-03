@@ -216,3 +216,69 @@ export function TeamsEditor({ teams, onChange }) {
     </Section>
   );
 }
+
+export function NavEditor({ links, onChange }) {
+  return (
+    <Section
+      title="Navigation links"
+      action={<AddButton onClick={() => onChange([...links, { label: "", href: "#" }])}>+ Add link</AddButton>}
+    >
+      <div className="flex flex-col gap-3">
+        {links.map((link, index) => (
+          <div key={index} className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
+            <Field label="Label" value={link.label} onChange={(v) => onChange(replaceAt(links, index, { ...link, label: v }))} />
+            <Field label="Target (#section or https://…)" value={link.href} onChange={(v) => onChange(replaceAt(links, index, { ...link, href: v }))} />
+            <RemoveButton onClick={() => onChange(links.filter((_, i) => i !== index))} />
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+// One list of perks per tier. Each perk is a line on the ticket card.
+export function PerksEditor({ perks, onChange }) {
+  const tiers = [
+    { id: "early-bird", label: "Early Bird perks" },
+    { id: "normal", label: "Normal Entry perks" },
+  ];
+  return (
+    <Section title="Ticket perks">
+      <div className="flex flex-col gap-6">
+        {tiers.map((tier) => {
+          const list = perks[tier.id] || [];
+          const setList = (next) => onChange({ ...perks, [tier.id]: next });
+          return (
+            <div key={tier.id}>
+              <h4 className="text-white/60 text-xs font-bold uppercase tracking-wide mb-2">{tier.label}</h4>
+              <div className="flex flex-col gap-2">
+                {list.map((perk, index) => (
+                  <div key={index} className="flex gap-3 items-center">
+                    <input
+                      type="text"
+                      value={perk}
+                      onChange={(e) => setList(replaceAt(list, index, e.target.value))}
+                      className={inputClass}
+                    />
+                    <RemoveButton onClick={() => setList(list.filter((_, i) => i !== index))} />
+                  </div>
+                ))}
+              </div>
+              <div className="mt-2">
+                <AddButton onClick={() => setList([...list, ""])}>+ Add perk</AddButton>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
+export function FooterEditor({ licence, onChange }) {
+  return (
+    <Section title="Footer licence line">
+      <Field label="Licence text" value={licence} onChange={onChange} multiline />
+    </Section>
+  );
+}

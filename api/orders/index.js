@@ -9,6 +9,16 @@ export default async function handler(req, res) {
     const db = await getDb();
 
     if (req.method === "POST") {
+      // Visitor clicked a tier's register button (no order yet): count it.
+      if (req.body?.intent === "click") {
+        const tierId = String(req.body.tier || "").slice(0, 40);
+        if (tierId) {
+          await db.execute({ sql: "INSERT INTO tier_clicks (tier) VALUES (?)", args: [tierId] });
+        }
+        res.status(204).end();
+        return;
+      }
+
       const { buyerName, email, tier, price, screenshotBase64, transactionRef } = req.body || {};
       if (!buyerName || !email || !tier || !price || !screenshotBase64) {
         res.status(400).json({ error: "Missing required fields." });
@@ -64,8 +74,28 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "GET") {
+      const params = new URL(req.url, "http://localhost").searchParams;
+      // Public: how many Early Bird seats are taken, so the page can show sold out.
+      if (params.get("public") === "1") {
+        const count = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status != 'rejected'");
+        res.status(200).json({ earlyBirdSold: Number(count.rows[0]?.n || 0), earlyBirdCap: EARLY_BIRD_CAP });
+        return;
+      }
+
       if (!isAuthenticated(req)) {
         res.status(401).json({ error: "Unauthorized" });
+        return;
+      }
+      if (params.get("stats") === "1") {
+        const one = async (sql) => Number((await db.execute(sql)).rows[0]?.n || 0);
+        res.status(200).json({
+          earlyBirdClicks: await one("SELECT COUNT(*) AS n FROM tier_clicks WHERE tier = 'early-bird'"),
+          earlyBirdRegistered: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird'"),
+          earlyBirdPending: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'pending'"),
+          earlyBirdApproved: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'approved'"),
+          earlyBirdRejected: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'rejected'"),
+          earlyBirdCap: EARLY_BIRD_CAP,
+        });
         return;
       }
       const result = await db.execute("SELECT * FROM ticket_orders ORDER BY created_at DESC");

@@ -1,4 +1,5 @@
 import { eventInfo, navLinks, socialLinks } from "../data/siteData";
+import { siteOverrides } from "../data/overrides.js";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -49,7 +50,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/40">
-          <p>This independent TEDx event is operated under license from TED.</p>
+          <p>{siteOverrides.footerLicence}</p>
           <a
             href="https://www.ted.com/tedx"
             target="_blank"
