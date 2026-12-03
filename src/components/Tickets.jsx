@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { eventInfo, ticketTiers, earlyBirdEndsAt } from "../data/siteData";
+import { recordEarlyBirdClick } from "../lib/tracking.js";
 import Button from "./Button";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
@@ -379,16 +380,6 @@ function EarlyBirdTimer({ soldOut = false }) {
   );
 }
 
-// Tells the server a visitor picked a tier (counted for the admin stats).
-function trackClick(tierId) {
-  fetch("/api/orders", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ intent: "click", tier: tierId }),
-    keepalive: true,
-  }).catch(() => {});
-}
-
 export default function Tickets() {
   const [activeTierId, setActiveTierId] = useState(null);
   const [earlyStatus, setEarlyStatus] = useState(null);
@@ -400,7 +391,8 @@ export default function Tickets() {
       .catch(() => {});
   }, []);
 
-  const earlySoldOut = Boolean(earlyStatus && earlyStatus.earlyBirdSold >= earlyStatus.earlyBirdCap);
+  // Shown as sold out only once the Early Bird seats are approved.
+  const earlySoldOut = Boolean(earlyStatus && earlyStatus.earlyBirdApproved >= earlyStatus.earlyBirdCap);
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
   const registerRef = useRef(null);
 
@@ -449,7 +441,7 @@ export default function Tickets() {
             active={tier.id === activeTierId}
             soldOut={tier.id === "early-bird" && earlySoldOut}
             onSelect={() => {
-              if (tier.id === "early-bird") trackClick(tier.id);
+              if (tier.id === "early-bird") recordEarlyBirdClick();
               setActiveTierId(tier.id);
             }}
           />

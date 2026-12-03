@@ -262,8 +262,10 @@ export default function SiteSettingsForm() {
         </div>
         {stats ? (
           <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-            <Stat label="Clicked Early Bird" value={stats.earlyBirdClicks} />
-            <Stat label="Clicked, did not register" value={Math.max(0, stats.earlyBirdClicks - stats.earlyBirdRegistered)} />
+            <Stat label="Site visitors" value={stats.visitors} />
+            <Stat label="Visitors who clicked Early Bird" value={stats.earlyBirdClickers} />
+            <Stat label="Visitors who never clicked it" value={Math.max(0, stats.visitors - stats.earlyBirdClickers)} />
+            <Stat label="Clicked, did not register" value={Math.max(0, stats.earlyBirdClickers - stats.earlyBirdRegistered)} />
             <Stat label="Registered" value={stats.earlyBirdRegistered} />
             <Stat label="Approved" value={stats.earlyBirdApproved} />
             <Stat label="Pending approval" value={stats.earlyBirdPending} />

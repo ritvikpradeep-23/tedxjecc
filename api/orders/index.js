@@ -9,11 +9,22 @@ export default async function handler(req, res) {
     const db = await getDb();
 
     if (req.method === "POST") {
+      const sessionId = typeof req.body?.session === "string" ? req.body.session.slice(0, 64) : null;
+
+      // One row per browser session that loaded the site.
+      if (req.body?.intent === "visit") {
+        if (sessionId) {
+          await db.execute({ sql: "INSERT OR IGNORE INTO site_visits (session_id) VALUES (?)", args: [sessionId] });
+        }
+        res.status(204).end();
+        return;
+      }
+
       // Visitor clicked a tier's register button (no order yet): count it.
       if (req.body?.intent === "click") {
         const tierId = String(req.body.tier || "").slice(0, 40);
         if (tierId) {
-          await db.execute({ sql: "INSERT INTO tier_clicks (tier) VALUES (?)", args: [tierId] });
+          await db.execute({ sql: "INSERT INTO tier_clicks (tier, session_id) VALUES (?, ?)", args: [tierId, sessionId] });
         }
         res.status(204).end();
         return;
@@ -78,7 +89,12 @@ export default async function handler(req, res) {
       // Public: how many Early Bird seats are taken, so the page can show sold out.
       if (params.get("public") === "1") {
         const count = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status != 'rejected'");
-        res.status(200).json({ earlyBirdSold: Number(count.rows[0]?.n || 0), earlyBirdCap: EARLY_BIRD_CAP });
+        const approved = await db.execute("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'approved'");
+        res.status(200).json({
+          earlyBirdSold: Number(count.rows[0]?.n || 0),
+          earlyBirdApproved: Number(approved.rows[0]?.n || 0),
+          earlyBirdCap: EARLY_BIRD_CAP,
+        });
         return;
       }
 
@@ -89,6 +105,8 @@ export default async function handler(req, res) {
       if (params.get("stats") === "1") {
         const one = async (sql) => Number((await db.execute(sql)).rows[0]?.n || 0);
         res.status(200).json({
+          visitors: await one("SELECT COUNT(*) AS n FROM site_visits"),
+          earlyBirdClickers: await one("SELECT COUNT(DISTINCT session_id) AS n FROM tier_clicks WHERE tier = 'early-bird' AND session_id IS NOT NULL"),
           earlyBirdClicks: await one("SELECT COUNT(*) AS n FROM tier_clicks WHERE tier = 'early-bird'"),
           earlyBirdRegistered: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird'"),
           earlyBirdPending: await one("SELECT COUNT(*) AS n FROM ticket_orders WHERE tier = 'Early Bird' AND status = 'pending'"),
