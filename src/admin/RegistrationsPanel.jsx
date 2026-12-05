@@ -16,6 +16,15 @@ const STATUS_STYLES = {
   rejected: "bg-white/5 text-white/30",
 };
 
+// created_at is stored in UTC by SQLite (datetime('now') style or ISO), so
+// treat a value without a timezone as UTC.
+function isOverdue(createdAt) {
+  if (!createdAt) return false;
+  const iso = String(createdAt).includes("T") ? createdAt : `${String(createdAt).replace(" ", "T")}Z`;
+  const t = Date.parse(iso);
+  return !Number.isNaN(t) && Date.now() - t > 24 * 60 * 60 * 1000;
+}
+
 function Pill({ active, onClick, children }) {
   return (
     <button
@@ -159,6 +168,9 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${STATUS_STYLES[current] || STATUS_STYLES.pending}`}>
                       {current}
                     </span>
+                    {current === "pending" && isOverdue(o.created_at) && (
+                      <div className="mt-1 text-[10px] font-bold text-amber-300">Over 24h, please approve</div>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-white/60 text-xs">{o.transaction_ref || "—"}</td>
                   <td className="px-4 py-3 text-xs">

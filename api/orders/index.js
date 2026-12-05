@@ -3,6 +3,7 @@ import { getDb } from "../../lib/db.js";
 import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
 import { ticketTiers, EARLY_BIRD_CAP, TOTAL_SEAT_CAP } from "../../src/data/siteData.js";
+import { sendAcknowledgement } from "../../lib/email.js";
 
 export default async function handler(req, res) {
   try {
@@ -87,6 +88,8 @@ export default async function handler(req, res) {
           VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)`,
         args: [buyerName, email, tier, price, uuid, screenshotUrl, transactionRef || null],
       });
+      // Tell the buyer what happens next. Failure here never blocks the order.
+      await sendAcknowledgement({ buyer_name: buyerName, email });
       res.status(201).json({ ok: true });
       return;
     }
