@@ -4,6 +4,7 @@ import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
 import { ticketTiers, EARLY_BIRD_CAP, TOTAL_SEAT_CAP } from "../../src/data/siteData.js";
 import { sendTicketEmail } from "../../lib/email.js";
+import { createPayment, verifyPayment } from "../../lib/payments.js";
 
 export default async function handler(req, res) {
   try {
@@ -28,6 +29,16 @@ export default async function handler(req, res) {
           await db.execute({ sql: "INSERT INTO tier_clicks (tier, session_id) VALUES (?, ?)", args: [tierId, sessionId] });
         }
         res.status(204).end();
+        return;
+      }
+
+      // Online payment (Razorpay): create the payment, then verify it after paying.
+      if (req.body?.intent === "create-payment") {
+        await createPayment(req, res, db);
+        return;
+      }
+      if (req.body?.intent === "verify-payment") {
+        await verifyPayment(req, res, db);
         return;
       }
 

@@ -6,7 +6,6 @@ import Button from "./Button";
 import Section from "./Section";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
-import { compressImage } from "../utils/compressImage";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -84,58 +83,12 @@ function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sol
 
 // Shows the PhonePe scanner image the team uploaded (public/images/phonepe-scanner.jpg).
 // The amount is not encoded in this image, so the payer types the ticket price.
-function priceDigits(price) {
-  return (price.match(/\d+/g) || []).join("");
-}
-
-// Opens one specific UPI app with the payee and amount filled in. Each app has
-// its own link scheme; a generic upi:// link makes iPhones offer random apps
-// (such as WhatsApp), so every button names its app.
-const UPI_APPS = [
-  { label: "Google Pay", scheme: "gpay://upi/pay" },
-  { label: "PhonePe", scheme: "phonepe://pay" },
-  { label: "Paytm", scheme: "paytmmp://pay" },
-];
-
-function appPayLink(scheme, tier) {
-  // encodeURIComponent (not URLSearchParams) so spaces become %20.
-  const fields = {
-    pa: eventInfo.upiId,
-    pn: "TEDxJEC Cheruthuruthy",
-    am: priceDigits(tier.price),
-    cu: "INR",
-    tn: `TEDx ticket - ${tier.name}`,
-  };
-  const query = Object.entries(fields)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-    .join("&");
-  return `${scheme}?${query}`;
-}
-
-// Each ticket tier has its own scanner image, with its amount fixed in the QR.
-const SCANNERS = {
-  "early-bird": "/images/scanner-early-bird.jpg",
-  normal: "/images/scanner-normal.jpg",
-};
-
-function PaymentQr({ tier }) {
-  return (
-    <img
-      src={SCANNERS[tier.id] || "/images/phonepe-scanner.jpg"}
-      alt={`Payment scanner for ${tier.name}`}
-      width={200}
-      className="rounded-lg border-4 border-white w-[200px] h-auto"
-    />
-  );
-}
-
-// The registration flow itself — name/email, then UPI QR + screenshot
-// upload, then a pending-verification message. Logic is unchanged from
+// The registration flow itself — name, email and phone, then Razorpay checkout,
+// then a confirmation message. Logic is unchanged from
 // before this restyle: same fields, same /api/orders call, same validation.
 function TicketFlow({ tier, onCancel }) {
   const [stage, setStage] = useState("form"); // form | payment | pending
   const [buyer, setBuyer] = useState({ name: "", email: "", phone: "" });
-  const [screenshot, setScreenshot] = useState(null); // { file, previewUrl }
   const [fieldError, setFieldError] = useState("");
   const [sentEmail, setSentEmail] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -158,48 +111,85 @@ function TicketFlow({ tier, onCancel }) {
     setStage("payment");
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setScreenshot({ file, previewUrl: URL.createObjectURL(file) });
-    setFieldError("");
-  };
-
-  const handleSubmitPayment = async (e) => {
+  // Step 1: ask the server for a payment order, then open Razorpay's checkout.
+  // Step 2: Razorpay returns the payment; the server verifies it and emails the ticket.
+  const handlePay = async (e) => {
     e.preventDefault();
-    if (!screenshot) {
-      setFieldError("Please attach a screenshot of your payment.");
-      return;
-    }
     setFieldError("");
     setSubmitting(true);
     try {
-      const screenshotBase64 = await compressImage(screenshot.file);
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          buyerName: buyer.name,
-          email: buyer.email,
-          phone: buyer.phone,
-          tier: tier.name,
-          price: tier.price,
-          screenshotBase64,
+      const [order] = await Promise.all([
+        fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            intent: "create-payment",
+            buyerName: buyer.name,
+            email: buyer.email,
+            phone: buyer.phone,
+            tier: tier.name,
+          }),
+        }).then(async (res) => {
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || "Could not start payment.");
+          return data;
         }),
+        loadRazorpay(),
+      ]);
+
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: order.name,
+        description: `Ticket - ${tier.name}`,
+        order_id: order.orderId,
+        prefill: order.prefill,
+        theme: { color: "#e62b1e" },
+        handler: async (response) => {
+          try {
+            const res = await fetch("/api/orders", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ intent: "verify-payment", ...response }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Payment could not be verified.");
+            setSentEmail(data.emailSent !== false);
+            setStage("pending");
+          } catch (err) {
+            setFieldError(err.message || "Payment could not be verified. Please contact us.");
+          } finally {
+            setSubmitting(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setSubmitting(false),
+        },
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Request failed");
-      }
-      const data = await res.json().catch(() => ({}));
-      setSentEmail(data.emailSent !== false);
-      setStage("pending");
+      // Razorpay reports a declined or failed attempt here; the buyer can try again.
+      checkout.on("payment.failed", (resp) => {
+        setFieldError(resp?.error?.description || "Payment failed. Please try again.");
+        setSubmitting(false);
+      });
+      checkout.open();
     } catch (err) {
-      setFieldError(err.message || "Something went wrong submitting your registration. Please try again.");
-    } finally {
+      setFieldError(err.message || "Something went wrong. Please try again.");
       setSubmitting(false);
     }
   };
+
+  // Razorpay's checkout script is loaded only when someone reaches payment.
+  function loadRazorpay() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Could not load the payment window. Check your connection."));
+      document.body.appendChild(script);
+    });
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -250,43 +240,12 @@ function TicketFlow({ tier, onCancel }) {
       )}
 
       {stage === "payment" && (
-        <form onSubmit={handleSubmitPayment} className="flex flex-col gap-4">
-          <div className="flex flex-col items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4 text-center">
-            <p className="text-white/70 text-xs font-semibold">Pay {tier.price} with your UPI app:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
-              {UPI_APPS.map((app) => (
-                <a
-                  key={app.label}
-                  href={appPayLink(app.scheme, tier)}
-                  className="rounded-lg bg-tedx-red text-white text-sm font-bold uppercase tracking-wide py-3 text-center"
-                >
-                  {app.label}
-                </a>
-              ))}
-            </div>
-            <p className="text-white/50 text-[11px]">Tap your app. The app opens with the amount filled in.</p>
-            <p className="text-white/50 text-[11px]">On a computer? Scan this instead:</p>
-            <PaymentQr tier={tier} />
-          </div>
-
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-white/60 mb-2 block" htmlFor={`screenshot-${tier.id}`}>
-              Upload payment screenshot
-            </label>
-            <input
-              id={`screenshot-${tier.id}`}
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="w-full text-xs text-white/70 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-tedx-red file:text-white file:text-xs file:font-semibold file:uppercase file:cursor-pointer cursor-pointer"
-            />
-            {screenshot && (
-              <img
-                src={screenshot.previewUrl}
-                alt="Payment screenshot preview"
-                className="mt-3 max-h-32 rounded-lg border border-white/15 mx-auto"
-              />
-            )}
+        <form onSubmit={handlePay} className="flex flex-col gap-4">
+          <div className="rounded-lg bg-tedx-black border border-white/10 p-4 text-center">
+            <p className="text-white text-sm font-semibold">Pay {tier.price} to register</p>
+            <p className="text-white/50 text-[11px] mt-2">
+              Secure payment through Razorpay. Pay by UPI, card or net banking. Your ticket is emailed to you as soon as the payment goes through.
+            </p>
           </div>
 
           {fieldError && (
@@ -302,7 +261,7 @@ function TicketFlow({ tier, onCancel }) {
               disabled={submitting}
               className="flex-1 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {submitting ? "Submitting…" : "Submit for Verification"}
+              {submitting ? "Opening payment…" : `Pay ${tier.price}`}
             </Button>
             <Button type="button" variant="secondary" onClick={() => setStage("form")} className="!px-5">
               Back
