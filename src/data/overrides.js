@@ -7,7 +7,7 @@ export const siteOverrides = {
     "time": "9:00 AM - 6:00 PM",
     "venue": "BSH",
     "contactEmail": "tedxjectcr@gmail.com",
-    "upiId": "8714790340@ybl",
+    "upiId": "tedxjectcr@okicici",
     "tagline": "Ideas worth spreading, right here on campus",
     "startsAt": "2026-12-16T10:00:00+05:30"
   },

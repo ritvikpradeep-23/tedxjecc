@@ -88,11 +88,17 @@ function priceDigits(price) {
   return (price.match(/\d+/g) || []).join("");
 }
 
-// A UPI deep link: opens the payer's UPI app with the payee and amount filled in.
-// The payer can still edit the amount, since a personal UPI ID cannot lock it.
-function upiPayLink(tier) {
-  // encodeURIComponent (not URLSearchParams) so spaces become %20; some UPI apps
-  // show "+" literally in the payee name and note.
+// Opens one specific UPI app with the payee and amount filled in. Each app has
+// its own link scheme; a generic upi:// link makes iPhones offer random apps
+// (such as WhatsApp), so every button names its app.
+const UPI_APPS = [
+  { label: "Google Pay", scheme: "gpay://upi/pay" },
+  { label: "PhonePe", scheme: "phonepe://pay" },
+  { label: "Paytm", scheme: "paytmmp://pay" },
+];
+
+function appPayLink(scheme, tier) {
+  // encodeURIComponent (not URLSearchParams) so spaces become %20.
   const fields = {
     pa: eventInfo.upiId,
     pn: "TEDxJEC Cheruthuruthy",
@@ -103,14 +109,20 @@ function upiPayLink(tier) {
   const query = Object.entries(fields)
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
     .join("&");
-  return `upi://pay?${query}`;
+  return `${scheme}?${query}`;
 }
 
-function PaymentQr() {
+// Each ticket tier has its own scanner image, with its amount fixed in the QR.
+const SCANNERS = {
+  "early-bird": "/images/scanner-early-bird.jpg",
+  normal: "/images/scanner-normal.jpg",
+};
+
+function PaymentQr({ tier }) {
   return (
     <img
-      src="/images/phonepe-scanner.jpg"
-      alt="PhonePe payment scanner"
+      src={SCANNERS[tier.id] || "/images/phonepe-scanner.jpg"}
+      alt={`Payment scanner for ${tier.name}`}
       width={200}
       className="rounded-lg border-4 border-white w-[200px] h-auto"
     />
@@ -223,17 +235,21 @@ function TicketFlow({ tier, onCancel }) {
       {stage === "payment" && (
         <form onSubmit={handleSubmitPayment} className="flex flex-col gap-4">
           <div className="flex flex-col items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4 text-center">
-            <a
-              href={upiPayLink(tier)}
-              className="w-full rounded-lg bg-tedx-red text-white text-sm font-bold uppercase tracking-wide py-3 text-center"
-            >
-              Pay {tier.price} with UPI
-            </a>
-            <p className="text-white/50 text-[11px]">
-              Opens PhonePe, Google Pay, Paytm or any UPI app on your phone.
-            </p>
+            <p className="text-white/70 text-xs font-semibold">Pay {tier.price} with your UPI app:</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+              {UPI_APPS.map((app) => (
+                <a
+                  key={app.label}
+                  href={appPayLink(app.scheme, tier)}
+                  className="rounded-lg bg-tedx-red text-white text-sm font-bold uppercase tracking-wide py-3 text-center"
+                >
+                  {app.label}
+                </a>
+              ))}
+            </div>
+            <p className="text-white/50 text-[11px]">Tap your app. The app opens with the amount filled in.</p>
             <p className="text-white/50 text-[11px]">On a computer? Scan this instead:</p>
-            <PaymentQr />
+            <PaymentQr tier={tier} />
           </div>
 
           <div>
