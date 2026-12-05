@@ -82,28 +82,6 @@ function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sol
   );
 }
 
-function priceDigits(price) {
-  return (price.match(/\d+/g) || []).join("");
-}
-
-// A UPI deep link: opens the payer's UPI app with the payee and amount filled in.
-// The payer can still edit the amount, since a personal UPI ID cannot lock it.
-function upiPayLink(tier) {
-  // encodeURIComponent (not URLSearchParams) so spaces become %20; some UPI apps
-  // show "+" literally in the payee name and note.
-  const fields = {
-    pa: eventInfo.upiId,
-    pn: "TEDxJEC Cheruthuruthy",
-    am: priceDigits(tier.price),
-    cu: "INR",
-    tn: `TEDx ticket - ${tier.name}`,
-  };
-  const query = Object.entries(fields)
-    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
-    .join("&");
-  return `upi://pay?${query}`;
-}
-
 // Shows the PhonePe scanner image the team uploaded (public/images/phonepe-scanner.jpg).
 // The amount is not encoded in this image, so the payer types the ticket price.
 function PaymentQr() {
@@ -223,17 +201,6 @@ function TicketFlow({ tier, onCancel }) {
       {stage === "payment" && (
         <form onSubmit={handleSubmitPayment} className="flex flex-col gap-4">
           <div className="flex flex-col items-center gap-3 rounded-lg bg-tedx-black border border-white/10 p-4 text-center">
-            <a
-              href={upiPayLink(tier)}
-              className="w-full rounded-lg bg-tedx-red text-white text-sm font-bold uppercase tracking-wide py-3 text-center"
-            >
-              Pay {tier.price} with UPI
-            </a>
-            <p className="text-white/50 text-[11px]">
-              Opens PhonePe, Google Pay, Paytm or any UPI app on your phone.
-            </p>
-            <p className="text-white/40 text-[11px] break-all">UPI ID: {eventInfo.upiId}</p>
-            <p className="text-white/50 text-[11px]">On a computer? Scan this instead:</p>
             <PaymentQr />
           </div>
 
