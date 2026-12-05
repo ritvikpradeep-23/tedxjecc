@@ -64,8 +64,7 @@ export const siteOverrides = {
     ],
     "normal": [
       "Full-day entry",
-      "All talk sessions",
-      "Access to every speaker"
+      "All talk sessions"
     ]
   },
   "footerLicence": "This independent TEDx event is operated under license from TED.",
