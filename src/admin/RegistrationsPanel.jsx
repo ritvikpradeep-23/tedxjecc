@@ -160,6 +160,7 @@ export default function RegistrationsPanel({ orders, onReview, onDelete, onDelet
                       {Boolean(o.is_test) && <span className="ml-2 text-[10px] font-bold text-amber-300 border border-amber-300/40 rounded px-1.5 py-0.5">TEST</span>}
                     </div>
                     <div className="text-white/50 text-xs">{o.email}</div>
+                    {o.phone && <div className="text-white/50 text-xs">{o.phone}</div>}
                   </td>
                   <td className="px-4 py-3 text-white/80">
                     {o.tier} <span className="text-white/40 text-xs">· {o.price}</span>

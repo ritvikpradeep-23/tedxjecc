@@ -134,9 +134,10 @@ function PaymentQr({ tier }) {
 // before this restyle: same fields, same /api/orders call, same validation.
 function TicketFlow({ tier, onCancel }) {
   const [stage, setStage] = useState("form"); // form | payment | pending
-  const [buyer, setBuyer] = useState({ name: "", email: "" });
+  const [buyer, setBuyer] = useState({ name: "", email: "", phone: "" });
   const [screenshot, setScreenshot] = useState(null); // { file, previewUrl }
   const [fieldError, setFieldError] = useState("");
+  const [sentEmail, setSentEmail] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
   const handleNameEmailNext = (e) => {
@@ -147,6 +148,10 @@ function TicketFlow({ tier, onCancel }) {
     }
     if (!EMAIL_PATTERN.test(buyer.email)) {
       setFieldError("Enter a valid email address.");
+      return;
+    }
+    if (buyer.phone.replace(/\D/g, "").length < 10) {
+      setFieldError("Enter a valid phone number.");
       return;
     }
     setFieldError("");
@@ -176,6 +181,7 @@ function TicketFlow({ tier, onCancel }) {
         body: JSON.stringify({
           buyerName: buyer.name,
           email: buyer.email,
+          phone: buyer.phone,
           tier: tier.name,
           price: tier.price,
           screenshotBase64,
@@ -185,6 +191,8 @@ function TicketFlow({ tier, onCancel }) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Request failed");
       }
+      const data = await res.json().catch(() => ({}));
+      setSentEmail(data.emailSent !== false);
       setStage("pending");
     } catch (err) {
       setFieldError(err.message || "Something went wrong submitting your registration. Please try again.");
@@ -197,7 +205,9 @@ function TicketFlow({ tier, onCancel }) {
     <div className="flex flex-col gap-4">
       {stage === "pending" && (
         <div className="rounded-lg bg-tedx-red/10 border border-tedx-red/40 text-white text-sm text-center py-4 px-4">
-          Your ticket is pending verification — you'll receive your digital ticket by email once confirmed.
+          {sentEmail
+            ? `You're registered. Your ticket has been emailed to ${buyer.email}.`
+            : `You're registered. We could not email your ticket just now; we will send it to ${buyer.email} shortly.`}
         </div>
       )}
 
@@ -214,6 +224,13 @@ function TicketFlow({ tier, onCancel }) {
             value={buyer.email}
             onChange={(e) => setBuyer((b) => ({ ...b, email: e.target.value }))}
             placeholder="you@example.com"
+            className="w-full rounded-lg bg-black/50 border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
+          />
+          <input
+            type="tel"
+            value={buyer.phone}
+            onChange={(e) => setBuyer((b) => ({ ...b, phone: e.target.value }))}
+            placeholder="Phone number"
             className="w-full rounded-lg bg-black/50 border border-white/15 text-white placeholder-white/30 px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:border-tedx-red focus:ring-tedx-red"
           />
           {fieldError && (

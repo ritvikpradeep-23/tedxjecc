@@ -3,7 +3,7 @@ import { getDb } from "../../lib/db.js";
 import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
 import { ticketTiers, EARLY_BIRD_CAP, TOTAL_SEAT_CAP } from "../../src/data/siteData.js";
-import { sendAcknowledgement } from "../../lib/email.js";
+import { sendTicketEmail } from "../../lib/email.js";
 
 export default async function handler(req, res) {
   try {
@@ -31,9 +31,14 @@ export default async function handler(req, res) {
         return;
       }
 
-      const { buyerName, email, tier, price, screenshotBase64, transactionRef } = req.body || {};
-      if (!buyerName || !email || !tier || !price || !screenshotBase64) {
+      const { buyerName, email, phone, tier, price, screenshotBase64, transactionRef } = req.body || {};
+      if (!buyerName || !email || !phone || !tier || !price || !screenshotBase64) {
         res.status(400).json({ error: "Missing required fields." });
+        return;
+      }
+      const phoneDigits = String(phone).replace(/\D/g, "");
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+        res.status(400).json({ error: "Enter a valid phone number." });
         return;
       }
 
@@ -84,13 +89,21 @@ export default async function handler(req, res) {
 
       await db.execute({
         sql: `INSERT INTO ticket_orders
-          (buyer_name, email, tier, price, uuid, status, payment_screenshot_url, transaction_ref)
-          VALUES (?, ?, ?, ?, ?, 'pending', ?, ?)`,
-        args: [buyerName, email, tier, price, uuid, screenshotUrl, transactionRef || null],
+          (buyer_name, email, phone, tier, price, uuid, status, payment_screenshot_url, transaction_ref)
+          VALUES (?, ?, ?, ?, ?, ?, 'approved', ?, ?)`,
+        args: [buyerName, email, phoneDigits, tier, price, uuid, screenshotUrl, transactionRef || null],
       });
-      // Tell the buyer what happens next. Failure here never blocks the order.
-      await sendAcknowledgement({ buyer_name: buyerName, email });
-      res.status(201).json({ ok: true });
+      // No manual approval step: the ticket is emailed straight away. A mail
+      // failure does not undo the registration; the admin can resend it.
+      const emailResult = await sendTicketEmail({
+        uuid,
+        buyer_name: buyerName,
+        email,
+        tier,
+        price,
+        checked_in_at: null,
+      });
+      res.status(201).json({ ok: true, emailSent: emailResult.sent });
       return;
     }
 
