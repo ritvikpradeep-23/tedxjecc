@@ -4,13 +4,18 @@ import { isAuthenticated } from "../../lib/auth.js";
 import { uploadPaymentScreenshot, ScreenshotTooLargeError } from "../../lib/screenshotStorage.js";
 import { ticketTiers, EARLY_BIRD_CAP, TOTAL_SEAT_CAP } from "../../src/data/siteData.js";
 import { sendTicketEmail } from "../../lib/email.js";
-import { createPayment, verifyPayment } from "../../lib/payments.js";
+import { createPayment, verifyPayment, handleRazorpayWebhook } from "../../lib/payments.js";
 
 export default async function handler(req, res) {
   try {
     const db = await getDb();
 
     if (req.method === "POST") {
+      // Razorpay's webhook: POST /api/orders?webhook=razorpay (signed by Razorpay).
+      if (new URL(req.url, "http://localhost").searchParams.get("webhook") === "razorpay") {
+        await handleRazorpayWebhook(req, res, db);
+        return;
+      }
       const sessionId = typeof req.body?.session === "string" ? req.body.session.slice(0, 64) : null;
 
       // One row per browser session that loaded the site.
