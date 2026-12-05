@@ -4,7 +4,7 @@
 export const siteOverrides = {
   "eventInfo": {
     "date": "Wednesday, 16 December 2026",
-    "time": "10:00 AM – 3:00 PM",
+    "time": "9:00 AM - 6:00 PM",
     "venue": "BSH",
     "contactEmail": "tedxjectcr@gmail.com",
     "upiId": "tedxjec@upi",
