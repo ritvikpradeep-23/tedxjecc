@@ -11,7 +11,7 @@ export const siteOverrides = {
     "tagline": "Ideas worth spreading, right here on campus",
     "startsAt": "2026-12-16T10:00:00+05:30"
   },
-  "earlyBirdEndsAt": "2026-12-07T23:59:00+05:30",
+  "earlyBirdEndsAt": "2026-12-08T23:59:00+05:30",
   "tierPrices": {
     "early-bird": "₹600",
     "normal": "₹800"
@@ -452,20 +452,20 @@ export const siteOverrides = {
     {
       "name": "Lenaa",
       "photo": "/speakers/lenaa.jpg",
-      "instagram": "https://www.instagram.com/lenaasmagazine/",
       "bio": "Film",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/lenaasmagazine/"
     },
     {
       "name": "Sini Raj",
       "photo": "/speakers/sini-raj.jpg",
-      "instagram": "https://www.instagram.com/dr.sinirajpulari/",
       "bio": "AI",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/dr.sinirajpulari/"
     },
     {
       "name": "Nikhil Isaac",
@@ -473,70 +473,71 @@ export const siteOverrides = {
       "bio": "Finance",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": ""
     },
     {
       "name": "Bashid Basheer",
       "photo": "/speakers/bashid-basheer.jpg",
-      "instagram": "https://www.instagram.com/theactordoctor_official/",
       "bio": "Film",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/theactordoctor_official/"
     },
     {
       "name": "Vysakh",
       "photo": "/speakers/vysakh.jpg",
-      "instagram": "https://www.instagram.com/vysakh_sr_02/",
       "bio": "Sports",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/vysakh_sr_02/"
     },
     {
       "name": "Akash Akhilesh",
       "photo": "/speakers/akash-akhilesh.jpg",
-      "instagram": "https://www.instagram.com/akashakhilesh_/",
       "bio": "Entrepreneur",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/akashakhilesh_/"
     },
     {
       "name": "Shibin R",
       "photo": "/speakers/shibin-r.jpg",
-      "instagram": "https://www.instagram.com/shibin._rr/",
       "bio": "Entrepreneur",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/shibin._rr/"
     },
     {
       "name": "Edwin Sajeev",
       "photo": "/speakers/edwin-sajeev.jpg",
-      "instagram": "https://www.instagram.com/edwin.sajeev/",
       "bio": "Fitness",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/edwin.sajeev/"
     },
     {
       "name": "Shabin Samsudheen",
       "photo": "/speakers/shabin-samsudheen.jpg",
-      "instagram": "https://www.instagram.com/shabin.shamsudeen/",
       "bio": "Travel",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/shabin.shamsudeen/"
     },
     {
       "name": "Preethi S",
       "photo": "/speakers/preethi-s.jpg",
-      "instagram": "https://www.instagram.com/devasena142/",
       "bio": "Animal Shelter Founder",
       "talkTitle": "",
       "talkDescription": "",
-      "longBio": ""
+      "longBio": "",
+      "instagram": "https://www.instagram.com/devasena142/"
     }
   ]
 };
