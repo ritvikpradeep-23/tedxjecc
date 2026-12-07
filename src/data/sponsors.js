@@ -10,7 +10,7 @@ export const sponsors = [
     tagline: "Digital marketing training",
     about:
       "DigitalX Marketers Academy is a digital marketing training institute. It teaches students and early-career marketers the practical skills behind online brands: search, social media, content and performance marketing.",
-    website: "",
+    website: "https://digitalxacademy.com/",
   },
   {
     id: "jos-alukkas",

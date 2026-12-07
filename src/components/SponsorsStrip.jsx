@@ -14,8 +14,10 @@ export default function SponsorsStrip() {
         {sponsors.map((sponsor) => (
           <a
             key={sponsor.id}
-            href={`/sponsors#${sponsor.id}`}
-            aria-label={`${sponsor.name}, view sponsor details`}
+            href={sponsor.website || `/sponsors#${sponsor.id}`}
+            target={sponsor.website ? "_blank" : undefined}
+            rel={sponsor.website ? "noopener noreferrer" : undefined}
+            aria-label={sponsor.website ? `${sponsor.name}, visit website` : `${sponsor.name}, view sponsor details`}
             className="flex items-center justify-center h-24 sm:h-28 w-56 sm:w-72 rounded-xl p-5 transition-transform hover:-translate-y-1 bg-white"
             style={sponsor.logoBackground === "brown" ? { backgroundColor: "#6b2f17" } : undefined}
           >
