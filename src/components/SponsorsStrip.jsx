@@ -18,7 +18,7 @@ export default function SponsorsStrip() {
             target={sponsor.website ? "_blank" : undefined}
             rel={sponsor.website ? "noopener noreferrer" : undefined}
             aria-label={sponsor.website ? `${sponsor.name}, visit website` : `${sponsor.name}, view sponsor details`}
-            className="flex items-center justify-center h-24 sm:h-28 w-56 sm:w-72 rounded-xl p-5 transition-transform hover:-translate-y-1 bg-white"
+            className="flex items-center justify-center h-32 sm:h-40 w-72 sm:w-[28rem] rounded-xl p-4 transition-transform hover:-translate-y-1 bg-white"
             style={sponsor.logoBackground === "brown" ? { backgroundColor: "#6b2f17" } : undefined}
           >
             <img src={sponsor.logo} alt={sponsor.name} loading="lazy" className="max-h-full max-w-full object-contain" />

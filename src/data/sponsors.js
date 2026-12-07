@@ -4,7 +4,7 @@ export const sponsors = [
   {
     id: "digitalx-marketers-academy",
     name: "DigitalX Marketers Academy",
-    logo: "/sponsors/digitalx-marketers-academy.jpg",
+    logo: "/sponsors/digitalx-marketers-academy.png",
     // Logo has a white background, so it sits on a white tile.
     logoBackground: "white",
     tagline: "Digital marketing training",
