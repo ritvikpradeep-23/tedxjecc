@@ -5,6 +5,7 @@ import Speakers from "./components/Speakers";
 import Tickets from "./components/Tickets";
 import Team from "./components/Team";
 import About from "./components/About";
+import SponsorsStrip from "./components/SponsorsStrip";
 import Footer from "./components/Footer";
 import { recordVisit } from "./lib/tracking.js";
 
@@ -22,6 +23,7 @@ function App() {
         <Speakers />
         <Tickets />
         <Team />
+        <SponsorsStrip />
       </main>
       <Footer />
     </div>

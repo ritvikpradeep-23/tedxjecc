@@ -1,0 +1,33 @@
+import { sponsors } from "../data/sponsors.js";
+import Section from "./Section";
+import SectionHeading from "./SectionHeading";
+
+export default function SponsorsStrip() {
+  return (
+    <Section id="sponsors" tone="charcoal">
+      <SectionHeading
+        eyebrow="Our Sponsors"
+        title="Backed by partners who believe in ideas worth spreading."
+        align="center"
+      />
+      <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
+        {sponsors.map((sponsor) => (
+          <a
+            key={sponsor.id}
+            href={`/sponsors#${sponsor.id}`}
+            aria-label={`${sponsor.name}, view sponsor details`}
+            className="flex items-center justify-center h-24 sm:h-28 w-56 sm:w-72 rounded-xl p-5 transition-transform hover:-translate-y-1 bg-white"
+            style={sponsor.logoBackground === "brown" ? { backgroundColor: "#6b2f17" } : undefined}
+          >
+            <img src={sponsor.logo} alt={sponsor.name} loading="lazy" className="max-h-full max-w-full object-contain" />
+          </a>
+        ))}
+      </div>
+      <div className="mt-10 text-center">
+        <a href="/sponsors" className="text-sm font-semibold text-white/70 hover:text-tedx-red transition-colors">
+          Learn about our sponsors →
+        </a>
+      </div>
+    </Section>
+  );
+}

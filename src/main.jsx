@@ -6,6 +6,7 @@ import AdminApp from './admin/AdminApp.jsx'
 import ScannerPage from './checkin/ScannerPage.jsx'
 import DashboardPage from './checkin/DashboardPage.jsx'
 import TicketView from './ticket/TicketView.jsx'
+import SponsorsPage from './components/SponsorsPage.jsx'
 
 const path = window.location.pathname
 
@@ -18,6 +19,8 @@ function pickRoute() {
   if (path.startsWith('/check-in-dashboard')) return <DashboardPage />
   if (path.startsWith('/admin')) return <AdminApp />
   if (path.startsWith('/ticket/')) return <TicketView uuid={path.split('/')[2]} />
+  if (path === '/sponsors' || path === '/sponsors/') return <SponsorsPage />
+
   return <App />
 }
 
