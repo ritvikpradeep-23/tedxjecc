@@ -7,9 +7,9 @@ export const sponsors = [
     logo: "/sponsors/digitalx-marketers-academy.png",
     // Logo has a white background, so it sits on a white tile.
     logoBackground: "white",
-    tagline: "Digital marketing training",
+    tagline: "Digital marketing academy",
     about:
-      "DigitalX Marketers Academy is a digital marketing training institute. It teaches students and early-career marketers the practical skills behind online brands: search, social media, content and performance marketing.",
+      "South India's largest agency-based digital marketing institute, an official DMI partner, empowering 1,500+ students with industry-focused practical training, internationally recognised certifications, real-world agency experience, internships and placement opportunities.",
     website: "https://digitalxacademy.com/",
   },
   {
