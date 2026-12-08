@@ -287,7 +287,7 @@ function formatDeadline(iso) {
   });
 }
 
-function EarlyBirdTimer({ soldOut = false, seatsLeft = null }) {
+function EarlyBirdTimer({ soldOut = false }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -335,11 +335,6 @@ function EarlyBirdTimer({ soldOut = false, seatsLeft = null }) {
               {saving > 0 && (
                 <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-tedx-red/15 border border-tedx-red/35 text-red-100">
                   Save ₹{saving}
-                </span>
-              )}
-              {seatsLeft !== null && (
-                <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white">
-                  Only {seatsLeft} {seatsLeft === 1 ? "seat" : "seats"} left
                 </span>
               )}
               <a
@@ -406,10 +401,6 @@ export default function Tickets() {
   const earlySoldOut = Boolean(earlyStatus && earlyStatus.earlyBirdApproved >= earlyStatus.earlyBirdCap);
   const earlyDeadlinePassed = Boolean(earlyBirdEndsAt) && Date.parse(earlyBirdEndsAt) <= Date.now();
   const earlyClosed = earlySoldOut || earlyDeadlinePassed;
-  const totalSeatsLeft = earlyStatus ? Math.max(0, earlyStatus.totalCap - earlyStatus.totalTaken) : null;
-  const earlySeatsLeft = earlyStatus
-    ? Math.min(Math.max(0, earlyStatus.earlyBirdCap - earlyStatus.earlyBirdApproved), totalSeatsLeft)
-    : null;
   const activeTier = ticketTiers.find((t) => t.id === activeTierId) || null;
   const registerRef = useRef(null);
 
@@ -431,15 +422,6 @@ export default function Tickets() {
           subtitle="Simple pricing. One unforgettable day of ideas."
           className=""
         />
-        <Reveal className="shrink-0">
-          <p className="inline-flex items-center gap-2 text-white/70 text-sm font-semibold">
-            <span className="relative flex w-2 h-2" aria-hidden="true">
-              <span className="absolute inset-0 rounded-full bg-tedx-red animate-ping opacity-75" />
-              <span className="relative w-2 h-2 rounded-full bg-tedx-red" />
-            </span>
-            {totalSeatsLeft === null ? "Seats are limited" : totalSeatsLeft === 0 ? "All seats are sold out" : `Only ${totalSeatsLeft} of 100 seats left`}
-          </p>
-        </Reveal>
       </div>
 
       {earlySoldOut && (
@@ -448,7 +430,7 @@ export default function Tickets() {
         </p>
       )}
 
-      <EarlyBirdTimer soldOut={earlySoldOut} seatsLeft={earlySeatsLeft} />
+      <EarlyBirdTimer soldOut={earlySoldOut} />
       {earlyClosed && <EventCountdown />}
 
       <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6">
