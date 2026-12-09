@@ -80,7 +80,7 @@ const baseTiers = [
   {
     id: "normal",
     name: "Normal Entry",
-    price: "₹800",
+    price: "₹600",
     recommended: false,
     perks: siteOverrides.tierPerks.normal,
   },

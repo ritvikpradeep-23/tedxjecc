@@ -325,11 +325,13 @@ function EarlyBirdTimer({ soldOut = false }) {
               </span>
               {finalDay ? "Final day · early bird ends in" : "Early bird ends in"}
             </p>
-            <p className="font-display text-white text-xl sm:text-2xl font-bold leading-snug">
-              Lock in {early?.price} before the price goes up.
-            </p>
+            {saving > 0 && (
+              <p className="font-display text-white text-xl sm:text-2xl font-bold leading-snug">
+                Lock in {early?.price} before the price goes up.
+              </p>
+            )}
             <p className="text-white/55 text-sm">
-              Ends {formatDeadline(earlyBirdEndsAt)} (IST){normal ? ` · then ${normal.price}` : ""}
+              Ends {formatDeadline(earlyBirdEndsAt)} (IST){saving > 0 && normal ? ` · then ${normal.price}` : ""}
             </p>
             <div className="flex flex-wrap items-center gap-2 mt-1">
               {saving > 0 && (

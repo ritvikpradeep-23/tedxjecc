@@ -14,7 +14,7 @@ export const siteOverrides = {
   "earlyBirdEndsAt": "2026-12-08T23:59:00+05:30",
   "tierPrices": {
     "early-bird": "₹600",
-    "normal": "₹800"
+    "normal": "₹600"
   },
   "theme": {
     "name": "Beautiful Friction",
