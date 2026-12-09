@@ -28,7 +28,7 @@ function CheckIcon() {
 
 // One card per tier. Lists the full FEATURES union so the two cards line up
 // row-for-row and double as a side-by-side comparison.
-function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sold out" }) {
+function TierCard({ tier, active, onSelect, soldOut = false }) {
   return (
     <div
       className={`card-glass relative flex flex-col p-6 sm:p-8 transition-colors duration-300 ${
@@ -43,8 +43,14 @@ function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sol
 
       <h3 className="heading-md text-white">{tier.name}</h3>
       <p className="mt-4 flex items-baseline gap-2">
-        <span className="text-white text-5xl sm:text-[52px] font-extrabold tracking-[-0.02em] leading-none">{tier.price}</span>
-        <span className="text-white/45 text-sm font-medium">/ person</span>
+        {soldOut ? (
+          <span className="text-white text-5xl sm:text-[52px] font-extrabold tracking-[-0.02em] leading-none">Closed</span>
+        ) : (
+          <>
+            <span className="text-white text-5xl sm:text-[52px] font-extrabold tracking-[-0.02em] leading-none">{tier.price}</span>
+            <span className="text-white/45 text-sm font-medium">/ person</span>
+          </>
+        )}
       </p>
 
       <ul className="mt-6 flex-1 border-t border-white/10">
@@ -75,7 +81,7 @@ function TierCard({ tier, active, onSelect, soldOut = false, soldOutLabel = "sol
         aria-pressed={active}
         className="mt-8 w-full"
       >
-        {soldOut ? `${tier.name} ${soldOutLabel}` : `Register — ${tier.name}`}
+        {soldOut ? "Closed" : `Register — ${tier.name}`}
       </Button>
     </div>
   );
@@ -442,7 +448,6 @@ export default function Tickets() {
             tier={tier}
             active={tier.id === activeTierId}
             soldOut={tier.id === "early-bird" && earlyClosed}
-            soldOutLabel={earlySoldOut ? "sold out" : "closed"}
             onSelect={() => {
               if (tier.id === "early-bird") recordEarlyBirdClick();
               setActiveTierId(tier.id);
